@@ -1,0 +1,536 @@
+/* App-specific styles - TEDx Template */
+
+/* Header Area */
+.header-area {
+  position: absolute;
+  z-index: 100;
+  width: 100%;
+  height: auto;
+  transition: all 0.5s ease;
+}
+
+.header-area.sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.95);
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Welcome/Hero Area */
+.welcome-area {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+}
+
+.single-welcome-slide {
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.bg-container {
+  width: 100%;
+  height: 100%;
+  background-image: url('/img/bg-img/tedx-bg.avif');
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-overlay {
+  position: relative;
+}
+
+.bg-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+
+.welcome-text {
+  position: relative;
+  z-index: 10;
+}
+
+.welcome-text h2 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.welcome-text h6 {
+  display: inline-block;
+  padding: 10px 30px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.tedx-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Scroll Icon */
+.icon-scroll {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 45px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 25px;
+  z-index: 10;
+}
+
+.icon-scroll::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: #eb0028;
+  border-radius: 2px;
+  animation: scrollAnim 1.5s ease infinite;
+}
+
+@keyframes scrollAnim {
+  0% { opacity: 1; top: 8px; }
+  100% { opacity: 0; top: 25px; }
+}
+
+/* Section Padding */
+.section-padding-100-0 {
+  padding: 100px 0 0;
+}
+
+.section-padding-100-60 {
+  padding: 100px 0 60px;
+}
+
+/* Background Gradient Overlay */
+.bg-gradient-overlay {
+  position: relative;
+}
+
+.bg-gradient-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 100%);
+  z-index: 0;
+}
+
+.bg-gradient-overlay > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-img {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* About Content */
+.about-content-text {
+  padding-right: 50px;
+}
+
+.about-content-text h6 {
+  color: #eb0028;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.about-content-text h3 {
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.about-content-text p {
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.about-thumb img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.mb-80 {
+  margin-bottom: 80px;
+}
+
+.mb-100 {
+  margin-bottom: 100px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-40 {
+  margin-bottom: 40px;
+}
+
+/* Section Heading */
+.section-heading {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.section-heading h6 {
+  color: #eb0028;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  color: #fff;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-block;
+  padding: 12px 35px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.confer-btn {
+  background: #eb0028;
+  color: #fff;
+  border: 2px solid #eb0028;
+}
+
+.confer-btn:hover {
+  background: transparent;
+  color: #eb0028;
+}
+
+.confer-btn i {
+  margin-left: 10px;
+}
+
+.btn-2 {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.btn-2:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Speaker Area */
+.our-speaker-area {
+  position: relative;
+}
+
+.single-speaker-area {
+  margin-bottom: 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.single-speaker-area:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.speaker-single-thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+.speaker-single-thumb img {
+  width: 100%;
+  height: auto;
+  transition: all 0.5s ease;
+}
+
+.single-speaker-area:hover .speaker-single-thumb img {
+  transform: scale(1.1);
+}
+
+.speaker-info {
+  padding: 25px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.speaker-info h5 {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.speaker-info p {
+  color: #eb0028;
+  font-size: 14px;
+  margin: 0;
+}
+
+.more-speaker-btn {
+  padding: 80px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contact Area */
+.contact-our-area {
+  background: #0a0a0a;
+}
+
+.contact-information {
+  padding-right: 30px;
+}
+
+.single-contact-info {
+  margin-bottom: 30px;
+}
+
+.single-contact-info p {
+  color: #eb0028;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.single-contact-info h6 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.single-contact-info a {
+  color: #fff;
+}
+
+.single-contact-info a:hover {
+  color: #eb0028;
+}
+
+/* Contact Form */
+.contact-form .form-control {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  padding: 15px 0;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.contact-form .form-control:focus {
+  box-shadow: none;
+  border-bottom-color: #eb0028;
+}
+
+.contact-form .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.contact-form textarea.form-control {
+  height: 150px;
+  resize: none;
+}
+
+/* Footer Area */
+.footer-area {
+  background: #0a0a0a;
+  position: relative;
+}
+
+.bg-overlay-2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 0;
+}
+
+.footer-area > * {
+  position: relative;
+  z-index: 1;
+}
+
+.single-footer-widget {
+  margin-bottom: 60px;
+}
+
+.footer-logo img {
+  width: 200px;
+  margin-bottom: 30px;
+}
+
+.single-footer-widget p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.widget-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.widget-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #eb0028;
+}
+
+.footer-nav li {
+  margin-bottom: 10px;
+}
+
+.footer-nav li a {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.footer-nav li a:hover {
+  color: #eb0028;
+  padding-left: 5px;
+}
+
+.footer-contact-info p {
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.footer-contact-info i {
+  color: #eb0028;
+  margin-right: 10px;
+}
+
+.social-info a {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+.social-info a:hover {
+  background: #eb0028;
+  color: #fff;
+}
+
+.footer-gallery img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.copywrite-content {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px 0;
+}
+
+.copywrite-text p {
+  color: #aaa;
+  font-size: 14px;
+  margin: 0;
+}
+
+.copywrite-text i {
+  color: #eb0028;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+  .welcome-text h2 {
+    font-size: 2.5rem;
+  }
+  
+  .welcome-text.w-50 {
+    width: 100% !important;
+  }
+  
+  .about-content-text {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .welcome-text h2 {
+    font-size: 2rem;
+  }
+  
+  .welcome-text h6 {
+    font-size: 12px;
+    padding: 8px 20px;
+  }
+  
+  .section-heading h2 {
+    font-size: 28px;
+  }
+  
+  .tedx-logo {
+    width: 150px !important;
+  }
+}
