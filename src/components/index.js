@@ -8,6 +8,7 @@ export { default as Breadcrumb } from './Breadcrumb';
 export { default as AnimatedSection } from './AnimatedSection';
 export { default as SectionHeading } from './SectionHeading';
 export { default as SpeakerCard } from './SpeakerCard';
+export { default as SpeakerCarousel } from './SpeakerCarousel';
 export { default as SponsorCard } from './SponsorCard';
 export { default as CountdownTimer } from './CountdownTimer';
 export { default as ContactForm } from './ContactForm';

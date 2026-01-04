@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroSlider from '../components/HeroSlider';
-import SpeakerCard from '../components/SpeakerCard';
+import SpeakerCarousel from '../components/SpeakerCarousel';
 import SectionHeading from '../components/SectionHeading';
 import ContactForm from '../components/ContactForm';
 import AnimatedSection from '../components/AnimatedSection';
@@ -58,25 +58,18 @@ const Home = () => {
             <SectionHeading subtitle="Speaker Panel" title="Who's speaking" />
           </div>
 
-          <div className="row align-items-center">
-            {featuredSpeakers.map((speaker, index) => (
-              <SpeakerCard 
-                key={speaker.id} 
-                speaker={speaker} 
-                delay={index * 0.1}
-              />
-            ))}
+          {/* Stacked Cards Carousel */}
+          <AnimatedSection>
+            <SpeakerCarousel speakers={featuredSpeakers} />
+          </AnimatedSection>
 
-            {/* Explore More Button */}
-            <div className="col-12 col-md-6 col-lg-4">
-              <AnimatedSection>
-                <div className="single-speaker-area">
-                  <div className="more-speaker-btn text-center mt-20 mb-40">
-                    <Button to="/speakers" variant="white">
-                      Explore Speakers
-                    </Button>
-                  </div>
-                </div>
+          {/* Explore More Button */}
+          <div className="row justify-content-center mt-5">
+            <div className="col-auto">
+              <AnimatedSection delay={0.3}>
+                <Button to="/speakers" variant="gold-outline">
+                  View All Speakers
+                </Button>
               </AnimatedSection>
             </div>
           </div>
