@@ -1,9 +1,418 @@
 // Main SCSS Entry Point for TEDxCIT React App
+// Theme: Red + Dark Red + Gold + Sharp Geometry + Subtle Motion
+
+// Import Design System (using @use for modern Sass)
+@use 'design-system' as ds;
 
 // Google Fonts
 @import url("https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700");
 
-// Custom overrides for React
+// =====================================================
+// GLOBAL STYLES
+// =====================================================
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: ds.$font-primary;
+  background-color: ds.$black;
+  color: ds.$white;
+  overflow-x: hidden;
+}
+
+// Custom selection
+::selection {
+  background: ds.$red-primary;
+  color: ds.$white;
+}
+
+// =====================================================
+// GEOMETRIC BACKGROUND COMPONENT
+// =====================================================
+
+.geometric-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+
+  &--hero {
+    .geometric-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.8;
+    }
+  }
+}
+
+.geometric-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    
+    &--gold {
+      background: ds.$gold-primary;
+      box-shadow: 0 0 10px ds.$gold-primary;
+    }
+    
+    &--red {
+      background: ds.$red-primary;
+      box-shadow: 0 0 10px ds.$red-primary;
+    }
+  }
+}
+
+.geometric-divider {
+  position: relative;
+  height: 100px;
+  margin: ds.$space-16 0;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.geometric-accent {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  opacity: 0.3;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// =====================================================
+// HERO SECTION ENHANCEMENTS
+// =====================================================
+
+.welcome-area {
+  position: relative;
+  background: ds.$black;
+
+  .swiper {
+    width: 100%;
+    height: 100vh;
+  }
+  
+  .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Swiper pagination with gold accent
+  .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: rgba(ds.$white, 0.3);
+    opacity: 1;
+    transition: all ds.$transition-base;
+    
+    &-active {
+      background: ds.$gold-primary;
+      transform: scale(1.2);
+      box-shadow: ds.$glow-gold;
+    }
+  }
+}
+
+.hero-accent-line {
+  height: 3px;
+  background: ds.$gradient-gold;
+  margin-bottom: ds.$space-6;
+  border-radius: ds.$radius-full;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, ds.$text-6xl);
+  font-weight: ds.$font-bold;
+  color: ds.$white;
+  line-height: 1.1;
+  margin-bottom: ds.$space-8;
+  
+  .text-gradient-red {
+    display: inline;
+    background: ds.$gradient-red;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-gold {
+    display: inline;
+    background: ds.$gradient-gold;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.hero-subtitle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: ds.$space-4;
+  margin-bottom: ds.$space-8;
+}
+
+.hero-subtitle {
+  display: inline-block;
+  padding: ds.$space-3 ds.$space-6;
+  background: rgba(ds.$gold-primary, 0.1);
+  border: 1px solid rgba(ds.$gold-primary, 0.3);
+  color: ds.$white;
+  font-size: ds.$text-sm;
+  font-weight: ds.$font-semibold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.hero-subtitle-line {
+  flex: 0 0 40px;
+  height: 1px;
+  background: linear-gradient(90deg, ds.$gold-primary, transparent);
+  
+  &:last-child {
+    background: linear-gradient(90deg, transparent, ds.$gold-primary);
+  }
+}
+
+.hero-btn-group {
+  display: flex;
+  gap: ds.$space-4;
+  flex-wrap: wrap;
+  margin-bottom: ds.$space-8;
+}
+
+.hero-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: ds.$space-2;
+  padding: ds.$space-2 ds.$space-4;
+  background: rgba(ds.$white, 0.05);
+  border: 1px solid rgba(ds.$gold-primary, 0.2);
+  border-radius: ds.$radius-full;
+  font-size: ds.$text-sm;
+  color: ds.$gray-300;
+  cursor: default;
+  
+  .badge-icon {
+    font-size: ds.$text-base;
+  }
+  
+  .badge-text {
+    font-weight: ds.$font-medium;
+  }
+}
+
+.hero-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-image-frame {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 1px solid rgba(ds.$gold-primary, 0.3);
+  border-radius: ds.$radius-lg;
+  pointer-events: none;
+}
+
+// Enhanced Scroll Indicator
+.scroll-indicator {
+  position: absolute;
+  bottom: ds.$space-10;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: ds.$space-2;
+  z-index: 10;
+  
+  .scroll-text {
+    font-size: ds.$text-xs;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(ds.$white, 0.5);
+  }
+  
+  .scroll-icon {
+    width: 24px;
+    height: 40px;
+    border: 2px solid rgba(ds.$gold-primary, 0.5);
+    border-radius: ds.$radius-full;
+    position: relative;
+    
+    .scroll-dot {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 8px;
+      background: ds.$gold-primary;
+      border-radius: ds.$radius-full;
+    }
+  }
+  
+  .scroll-line {
+    width: 1px;
+    background: linear-gradient(to bottom, ds.$gold-primary, transparent);
+  }
+}
+
+// =====================================================
+// BUTTON ENHANCEMENTS
+// =====================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: ds.$space-2;
+  padding: ds.$space-3 ds.$space-8;
+  font-size: ds.$text-sm;
+  font-weight: ds.$font-semibold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: ds.$radius-full;
+  transition: all ds.$transition-base;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  
+  .btn-text {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .btn-icon {
+    position: relative;
+    z-index: 1;
+    font-size: ds.$text-base;
+  }
+  
+  .btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(ds.$white, 0.2),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+  
+  &:hover .btn-shine {
+    left: 100%;
+  }
+}
+
+// Primary Red Button
+.confer-btn {
+  background: ds.$gradient-red;
+  color: ds.$white;
+  border: 2px solid ds.$red-primary;
+  
+  &:hover {
+    background: transparent;
+    color: ds.$red-primary;
+    box-shadow: ds.$glow-red;
+  }
+}
+
+// Gold Button
+.btn-gold {
+  background: ds.$gradient-gold;
+  color: ds.$black;
+  border: 2px solid ds.$gold-primary;
+  
+  &:hover {
+    background: transparent;
+    color: ds.$gold-primary;
+    box-shadow: ds.$glow-gold;
+  }
+}
+
+// Gold Outline Button
+.btn-gold-outline {
+  background: transparent;
+  color: ds.$gold-primary;
+  border: 2px solid ds.$gold-primary;
+  
+  &:hover {
+    background: ds.$gold-primary;
+    color: ds.$black;
+    box-shadow: ds.$glow-gold;
+  }
+}
+
+// Red Outline Button
+.btn-red-outline {
+  background: transparent;
+  color: ds.$red-primary;
+  border: 2px solid ds.$red-primary;
+  
+  &:hover {
+    background: ds.$red-primary;
+    color: ds.$white;
+    box-shadow: ds.$glow-red;
+  }
+}
+
+// White Outline Button
+.btn-2 {
+  background: transparent;
+  color: ds.$white;
+  border: 2px solid rgba(ds.$white, 0.5);
+  
+  &:hover {
+    background: ds.$white;
+    color: ds.$black;
+    border-color: ds.$white;
+  }
+}
+
+// =====================================================
+// MENU OVERLAY
+// =====================================================
+
 .menu-overlay {
   position: fixed;
   top: 0;
@@ -14,25 +423,29 @@
   z-index: 999;
 }
 
-// Preloader styles
+// =====================================================
+// PRELOADER
+// =====================================================
+
 #preloader {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: #000;
+  background: ds.$black;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 99999;
+  z-index: ds.$z-preloader;
 }
 
 .loader {
   width: 50px;
   height: 50px;
-  border: 3px solid #333;
-  border-top: 3px solid #eb0028;
+  border: 3px solid rgba(ds.$gold-primary, 0.2);
+  border-top: 3px solid ds.$red-primary;
+  border-right: 3px solid ds.$gold-primary;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -42,34 +455,300 @@
   100% { transform: rotate(360deg); }
 }
 
-// Countdown timer styles
+// =====================================================
+// COUNTDOWN TIMER
+// =====================================================
+
 .countdown-display {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: ds.$space-6;
   flex-wrap: wrap;
 }
 
 .single-countdown {
   text-align: center;
-  min-width: 80px;
+  min-width: 100px;
+  padding: ds.$space-6;
+  background: rgba(ds.$white, 0.02);
+  border: 1px solid rgba(ds.$gold-primary, 0.2);
+  border-radius: ds.$radius-lg;
+  position: relative;
+  overflow: hidden;
+  
+  // Decorative corner
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border-top: 2px solid ds.$gold-primary;
+    border-left: 2px solid ds.$gold-primary;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    border-bottom: 2px solid ds.$red-primary;
+    border-right: 2px solid ds.$red-primary;
+  }
   
   h2 {
-    font-size: 3rem;
-    font-weight: 700;
-    color: #eb0028;
-    margin-bottom: 5px;
+    font-size: ds.$text-5xl;
+    font-weight: ds.$font-bold;
+    background: ds.$gradient-red;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: ds.$space-2;
+    line-height: 1;
   }
   
   p {
-    font-size: 0.9rem;
+    font-size: ds.$text-xs;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #666;
+    letter-spacing: 2px;
+    color: ds.$gold-primary;
+    margin: 0;
   }
 }
 
-// Hero slider custom styles
+// =====================================================
+// SECTION HEADINGS
+// =====================================================
+
+.section-heading {
+  margin-bottom: ds.$space-16;
+  text-align: center;
+  position: relative;
+  
+  // Decorative element
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: ds.$gradient-gold;
+    border-radius: ds.$radius-full;
+  }
+  
+  h6 {
+    color: ds.$gold-primary;
+    font-size: ds.$text-sm;
+    font-weight: ds.$font-semibold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: ds.$space-3;
+  }
+  
+  h2 {
+    color: ds.$white;
+    font-size: clamp(ds.$text-3xl, 4vw, ds.$text-5xl);
+    font-weight: ds.$font-bold;
+    line-height: 1.2;
+    
+    span {
+      color: ds.$red-primary;
+    }
+  }
+  
+  // Dark variant (for light backgrounds)
+  &--dark {
+    h6 {
+      color: ds.$red-primary;
+    }
+    
+    h2 {
+      color: ds.$gray-800;
+    }
+  }
+}
+
+// =====================================================
+// SPEAKER CARDS
+// =====================================================
+
+.single-speaker-area {
+  margin-bottom: ds.$space-8;
+  background: rgba(ds.$white, 0.02);
+  border: 1px solid rgba(ds.$gold-primary, 0.1);
+  border-radius: ds.$radius-lg;
+  overflow: hidden;
+  transition: all ds.$transition-base ds.$ease-out-quart;
+  position: relative;
+  
+  // Gold accent line on top
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: ds.$gradient-gold;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform ds.$transition-base ds.$ease-out-quart;
+  }
+  
+  &:hover {
+    transform: translateY(-10px);
+    border-color: rgba(ds.$gold-primary, 0.3);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(ds.$gold-primary, 0.1);
+    
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+  
+  .speaker-single-thumb {
+    position: relative;
+    overflow: hidden;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(to top, rgba(ds.$black, 0.8), transparent);
+      opacity: 0;
+      transition: opacity ds.$transition-base;
+    }
+    
+    img {
+      width: 100%;
+      height: auto;
+      transition: transform ds.$transition-slow ds.$ease-out-quart;
+    }
+  }
+  
+  &:hover .speaker-single-thumb {
+    img {
+      transform: scale(1.08);
+    }
+    
+    &::after {
+      opacity: 1;
+    }
+  }
+  
+  .speaker-info {
+    padding: ds.$space-6;
+    text-align: center;
+    background: linear-gradient(to bottom, rgba(ds.$black, 0.9), rgba(ds.$black, 0.95));
+    border-top: 1px solid rgba(ds.$gold-primary, 0.1);
+    
+    h5 {
+      color: ds.$white;
+      font-size: ds.$text-lg;
+      font-weight: ds.$font-semibold;
+      margin-bottom: ds.$space-2;
+    }
+    
+    p {
+      color: ds.$gold-primary;
+      font-size: ds.$text-sm;
+      margin: 0;
+      font-weight: ds.$font-medium;
+    }
+  }
+}
+
+// =====================================================
+// SPONSOR CARDS
+// =====================================================
+
+.single-sponsor-area {
+  text-align: center;
+  padding: ds.$space-8;
+  margin-bottom: ds.$space-8;
+  background: ds.$white;
+  border-radius: ds.$radius-lg;
+  box-shadow: ds.$shadow-md;
+  transition: all ds.$transition-base ds.$ease-out-quart;
+  position: relative;
+  overflow: hidden;
+  
+  // Geometric corner accent
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 60px 60px 0;
+    border-color: transparent rgba(ds.$gold-primary, 0.1) transparent transparent;
+    transition: border-width ds.$transition-base;
+  }
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+      ds.$shadow-xl,
+      0 0 30px rgba(ds.$gold-primary, 0.1);
+    
+    &::before {
+      border-width: 0 80px 80px 0;
+      border-color: transparent rgba(ds.$gold-primary, 0.2) transparent transparent;
+    }
+  }
+  
+  .sponsor-thumb {
+    display: block;
+    margin-bottom: ds.$space-5;
+    
+    img {
+      max-width: 150px;
+      height: auto;
+      filter: grayscale(30%);
+      transition: filter ds.$transition-base;
+    }
+  }
+  
+  &:hover .sponsor-thumb img {
+    filter: grayscale(0%);
+  }
+  
+  .sponsor-info {
+    h5 {
+      color: ds.$gray-800;
+      margin-bottom: ds.$space-2;
+      font-weight: ds.$font-semibold;
+    }
+    
+    .sponsor-tier {
+      display: inline-block;
+      padding: ds.$space-1 ds.$space-4;
+      background: ds.$gradient-gold;
+      color: ds.$black;
+      font-size: ds.$text-xs;
+      font-weight: ds.$font-bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: ds.$radius-full;
+    }
+  }
+}
+
+// =====================================================
+// HERO SLIDER BASE
+// =====================================================
+
 .welcome-area {
   .swiper {
     width: 100%;
@@ -83,12 +762,15 @@
   }
 }
 
-// Speaker card styles
+// =====================================================
+// SPEAKER CARD STYLES (OVERRIDE)
+// =====================================================
+
 .single-speaker-area {
-  margin-bottom: 30px;
+  margin-bottom: ds.$space-8;
   overflow: hidden;
-  border-radius: 5px;
-  transition: all 0.3s ease;
+  border-radius: ds.$radius-md;
+  transition: all ds.$transition-base;
   
   &:hover {
     transform: translateY(-5px);
@@ -103,40 +785,43 @@
   }
   
   .speaker-info {
-    padding: 20px;
+    padding: ds.$space-5;
     text-align: center;
     background: rgba(0, 0, 0, 0.8);
     
     h5 {
-      color: #fff;
-      margin-bottom: 5px;
+      color: ds.$white;
+      margin-bottom: ds.$space-1;
     }
     
     p {
-      color: #aaa;
+      color: ds.$gray-300;
       margin-bottom: 0;
     }
   }
 }
 
-// Sponsor card styles
+// =====================================================
+// SPONSOR CARD STYLES (OVERRIDE)
+// =====================================================
+
 .single-sponsor-area {
   text-align: center;
-  padding: 30px;
-  margin-bottom: 30px;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  padding: ds.$space-8;
+  margin-bottom: ds.$space-8;
+  background: ds.$white;
+  border-radius: ds.$radius-lg;
+  box-shadow: ds.$shadow-md;
+  transition: all ds.$transition-base;
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: ds.$shadow-lg;
   }
   
   .sponsor-thumb {
     display: block;
-    margin-bottom: 20px;
+    margin-bottom: ds.$space-5;
     
     img {
       max-width: 150px;
@@ -146,37 +831,40 @@
   
   .sponsor-info {
     h5 {
-      margin-bottom: 5px;
+      margin-bottom: ds.$space-1;
     }
     
     .sponsor-tier {
       display: inline-block;
-      padding: 3px 10px;
-      background: #eb0028;
-      color: #fff;
-      font-size: 0.75rem;
+      padding: ds.$space-1 ds.$space-3;
+      background: ds.$red-primary;
+      color: ds.$white;
+      font-size: ds.$text-xs;
       text-transform: uppercase;
-      border-radius: 3px;
+      border-radius: ds.$radius-sm;
     }
   }
 }
 
-// Form success/error states
+// =====================================================
+// FORM STYLES
+// =====================================================
+
 .alert {
-  padding: 15px;
-  margin-bottom: 20px;
-  border-radius: 5px;
+  padding: ds.$space-4;
+  margin-bottom: ds.$space-5;
+  border-radius: ds.$radius-md;
   
   &.alert-success {
-    background: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
+    background: rgba(ds.$gold-primary, 0.1);
+    color: ds.$gold-primary;
+    border: 1px solid rgba(ds.$gold-primary, 0.3);
   }
   
   &.alert-danger {
-    background: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
+    background: rgba(ds.$red-primary, 0.1);
+    color: ds.$red-light;
+    border: 1px solid rgba(ds.$red-primary, 0.3);
   }
 }
 
@@ -191,47 +879,104 @@
 
 // Single contact info box
 .single-contact-info-box {
-  padding: 30px;
-  background: #f8f9fa;
-  border-radius: 10px;
+  padding: ds.$space-8;
+  background: rgba(ds.$white, 0.03);
+  border: 1px solid rgba(ds.$gold-primary, 0.1);
+  border-radius: ds.$radius-lg;
+  transition: all ds.$transition-base;
+  
+  &:hover {
+    border-color: rgba(ds.$gold-primary, 0.3);
+    background: rgba(ds.$white, 0.05);
+  }
   
   .contact-icon {
-    margin-bottom: 20px;
+    margin-bottom: ds.$space-5;
     
     img {
       width: 60px;
       height: auto;
     }
+    
+    i {
+      font-size: ds.$text-4xl;
+      color: ds.$gold-primary;
+    }
   }
   
   h5 {
-    margin-bottom: 10px;
-    color: #333;
+    margin-bottom: ds.$space-3;
+    color: ds.$white;
+    font-weight: ds.$font-semibold;
   }
   
   p, a {
-    color: #666;
+    color: ds.$gray-400;
+    transition: color ds.$transition-fast;
+  }
+  
+  a:hover {
+    color: ds.$gold-primary;
   }
 }
 
-// Responsive styles
-@media (max-width: 767px) {
+// =====================================================
+// RESPONSIVE STYLES
+// =====================================================
+
+@media (max-width: ds.$breakpoint-md) {
   .welcome-text {
     &.w-50 {
       width: 100% !important;
     }
   }
   
-  .single-countdown h2 {
-    font-size: 2rem;
+  .hero-title {
+    font-size: ds.$text-3xl;
+  }
+  
+  .hero-image-container {
+    display: none;
+  }
+  
+  .hero-btn-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .single-countdown {
+    min-width: 80px;
+    padding: ds.$space-4;
+    
+    h2 {
+      font-size: ds.$text-3xl;
+    }
   }
   
   .tedx-logo {
     width: 150px !important;
   }
+  
+  .countdown-display {
+    gap: ds.$space-3;
+  }
 }
 
-// Breadcrumb area
+@media (max-width: ds.$breakpoint-lg) {
+  .hero-subtitle-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .hero-subtitle-line {
+    display: none;
+  }
+}
+
+// =====================================================
+// BREADCRUMB AREA
+// =====================================================
+
 .breadcrumb-area {
   min-height: 400px;
   display: flex;
@@ -247,7 +992,23 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(235,0,40,0.5) 100%);
+    background: linear-gradient(
+      135deg, 
+      rgba(ds.$black, 0.85) 0%, 
+      rgba(ds.$red-dark, 0.6) 50%,
+      rgba(ds.$gold-dark, 0.3) 100%
+    );
+  }
+  
+  // Geometric accent
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: ds.$gradient-gold;
   }
   
   .breadcrumb-content {
@@ -256,10 +1017,20 @@
     text-align: center;
     
     .page-title {
-      color: #fff;
-      font-size: 3rem;
-      font-weight: 700;
-      margin-bottom: 15px;
+      color: ds.$white;
+      font-size: clamp(ds.$text-3xl, 5vw, ds.$text-5xl);
+      font-weight: ds.$font-bold;
+      margin-bottom: ds.$space-4;
+      
+      // Decorative line below
+      &::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 3px;
+        background: ds.$gradient-gold;
+        margin: ds.$space-4 auto 0;
+      }
     }
     
     .breadcrumb {
@@ -267,38 +1038,60 @@
       justify-content: center;
       
       .breadcrumb-item {
-        color: rgba(255,255,255,0.8);
+        color: rgba(ds.$white, 0.7);
+        font-size: ds.$text-sm;
         
         a {
-          color: #fff;
+          color: ds.$white;
+          transition: color ds.$transition-fast;
           
           &:hover {
-            color: #eb0028;
+            color: ds.$gold-primary;
           }
         }
         
         &.active {
-          color: #eb0028;
+          color: ds.$gold-primary;
         }
         
         &::before {
-          color: rgba(255,255,255,0.5);
+          color: rgba(ds.$gold-primary, 0.5);
         }
       }
     }
   }
 }
 
-// Sticky header
+// =====================================================
+// STICKY HEADER
+// =====================================================
+
 .header-area.sticky {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.95);
-  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
-  animation: slideDown 0.3s ease;
+  z-index: ds.$z-fixed;
+  background: linear-gradient(
+    to bottom,
+    rgba(ds.$black, 0.98),
+    rgba(ds.$black, 0.95)
+  );
+  box-shadow: 
+    0 5px 30px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(ds.$gold-primary, 0.1);
+  animation: slideDown 0.3s ds.$ease-out-quart;
+  
+  // Gold accent line on top
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: ds.$gradient-gold;
+  }
 }
 
 @keyframes slideDown {
@@ -310,25 +1103,71 @@
   }
 }
 
-// Sponsor CTA section
+// =====================================================
+// NAVIGATION ENHANCEMENTS
+// =====================================================
+
+.classynav {
+  ul {
+    li {
+      a {
+        position: relative;
+        transition: color ds.$transition-fast;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background: ds.$gradient-gold;
+          transition: width ds.$transition-base ds.$ease-out-quart;
+        }
+        
+        &:hover,
+        &.active {
+          color: ds.$gold-primary !important;
+          
+          &::after {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+// =====================================================
+// SPONSOR CTA SECTION
+// =====================================================
+
 .sponsor-cta {
-  padding: 40px;
-  background: #f8f9fa;
-  border-radius: 10px;
+  padding: ds.$space-10;
+  background: linear-gradient(
+    135deg,
+    rgba(ds.$gold-primary, 0.1) 0%,
+    rgba(ds.$white, 0.02) 100%
+  );
+  border: 1px solid rgba(ds.$gold-primary, 0.2);
+  border-radius: ds.$radius-xl;
   
   p {
-    font-size: 1.1rem;
-    color: #666;
+    font-size: ds.$text-lg;
+    color: ds.$gray-300;
     margin-bottom: 0;
   }
 }
 
-// mt-100 utility
+// =====================================================
+// UTILITY CLASSES
+// =====================================================
+
 .mt-100 {
-  margin-top: 100px;
+  margin-top: ds.$space-24;
 }
 
 // Fix for active nav item
 .classynav ul li a.active {
-  color: #eb0028 !important;
+  color: ds.$gold-primary !important;
 }

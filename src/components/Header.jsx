@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navigation } from '../data/navigation';
 import { siteConfig } from '../data/siteConfig';
+import Button from './Button';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,20 +28,33 @@ const Header = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  // Nav link animation variants
+  const navItemVariants = {
+    rest: { y: 0 },
+    hover: { y: -2 },
+  };
+
   return (
-    <header className={`header-area ${isScrolled ? 'sticky' : ''}`}>
+    <motion.header 
+      className={`header-area ${isScrolled ? 'sticky' : ''}`}
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+    >
       <div className="classy-nav-container breakpoint-off">
         <div className="container">
           <nav className="classy-navbar justify-content-between" id="conferNav">
             {/* Logo */}
             <Link className="nav-brand" to="/">
-              <img
+              <motion.img
                 src="/img/core-img/tedx-logo-white.png"
                 width="240"
                 alt="TEDxCIT Logo"
                 loading="lazy"
                 style={{ padding: '15px' }}
                 className="tedx-logo"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.2 }}
               />
             </Link>
 
@@ -66,28 +80,40 @@ const Header = () => {
               {/* Nav Start */}
               <div className="classynav">
                 <ul id="nav">
-                  {navigation.map((item) => (
-                    <li key={item.path}>
+                  {navigation.map((item, index) => (
+                    <motion.li 
+                      key={item.path}
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.1 * index }}
+                      variants={navItemVariants}
+                      whileHover="hover"
+                    >
                       <NavLink 
                         to={item.path}
                         className={({ isActive }) => isActive ? 'active' : ''}
                       >
                         {item.label}
                       </NavLink>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
 
-                {/* Register Button */}
-                <a
-                  href={siteConfig.registrationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn confer-btn mt-3 mt-lg-0 ml-3 ml-lg-5"
+                {/* Register Button - with gold accent on scroll */}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.5 }}
                 >
-                  Register Now
-                  <i className="zmdi zmdi-long-arrow-right"></i>
-                </a>
+                  <Button
+                    href={siteConfig.registrationUrl}
+                    external
+                    variant={isScrolled ? 'gold' : 'primary'}
+                    className="mt-3 mt-lg-0 ml-3 ml-lg-5"
+                  >
+                    Register Now
+                  </Button>
+                </motion.div>
               </div>
             </div>
           </nav>
@@ -106,7 +132,7 @@ const Header = () => {
           />
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 };
 

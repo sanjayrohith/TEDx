@@ -13,3 +13,6 @@ export { default as CountdownTimer } from './CountdownTimer';
 export { default as ContactForm } from './ContactForm';
 export { default as Button } from './Button';
 export { default as HeroSlider } from './HeroSlider';
+
+// Design System Components
+export { default as GeometricBackground } from './GeometricBackground';

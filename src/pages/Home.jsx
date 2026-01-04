@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import HeroSlider from '../components/HeroSlider';
-import CountdownTimer from '../components/CountdownTimer';
 import SpeakerCard from '../components/SpeakerCard';
 import SectionHeading from '../components/SectionHeading';
 import ContactForm from '../components/ContactForm';
@@ -15,10 +14,8 @@ const Home = () => {
       {/* Hero Slider */}
       <HeroSlider />
 
-      {/* About Us And Countdown Area */}
+      {/* About Us Area */}
       <section className="about-us-countdown-area section-padding-100-0" id="about">
-        {/* Countdown Timer */}
-        <CountdownTimer targetDate={siteConfig.eventDate} />
 
         <div className="container">
           <div className="row align-items-center">
