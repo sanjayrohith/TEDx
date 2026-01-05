@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navigation } from '../data/navigation';
@@ -8,6 +8,8 @@ import Button from './Button';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeIndicator, setActiveIndicator] = useState({ left: 0, width: 0 });
+  const navRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -24,115 +26,194 @@ const Header = () => {
     setIsMenuOpen(false);
   }, [location]);
 
+  // Update active indicator position
+  useEffect(() => {
+    const updateIndicator = () => {
+      if (navRef.current) {
+        const activeLink = navRef.current.querySelector('.nav-link--active');
+        if (activeLink) {
+          const navRect = navRef.current.getBoundingClientRect();
+          const linkRect = activeLink.getBoundingClientRect();
+          setActiveIndicator({
+            left: linkRect.left - navRect.left,
+            width: linkRect.width,
+          });
+        }
+      }
+    };
+
+    // Small delay to ensure DOM is ready
+    const timer = setTimeout(updateIndicator, 50);
+    window.addEventListener('resize', updateIndicator);
+    
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [location.pathname]);
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
-  };
-
-  // Nav link animation variants
-  const navItemVariants = {
-    rest: { y: 0 },
-    hover: { y: -2 },
+    // Prevent body scroll when menu is open
+    document.body.style.overflow = !isMenuOpen ? 'hidden' : '';
   };
 
   return (
-    <motion.header 
-      className={`header-area ${isScrolled ? 'sticky' : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-    >
-      <div className="classy-nav-container breakpoint-off">
-        <div className="container">
-          <nav className="classy-navbar justify-content-between" id="conferNav">
-            {/* Logo */}
-            <Link className="nav-brand" to="/">
-              <motion.img
-                src="/img/core-img/tedx-logo-white.png"
-                width="240"
-                alt="TEDxCIT Logo"
-                loading="lazy"
-                style={{ padding: '15px' }}
-                className="tedx-logo"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.2 }}
-              />
-            </Link>
+    <>
+      <motion.header 
+        className={`nav-header ${isScrolled ? 'nav-header--scrolled' : ''}`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+      >
+        <div className="nav-header__container">
+          {/* Logo */}
+          <Link className="nav-header__logo" to="/">
+            <motion.img
+              src="/img/core-img/tedx-logo-white.png"
+              alt="TEDxCIT Logo"
+              loading="lazy"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
+            />
+          </Link>
 
-            {/* Navbar Toggler */}
-            <div className="classy-navbar-toggler" onClick={toggleMenu}>
-              <span className={`navbarToggler ${isMenuOpen ? 'active' : ''}`}>
-                <span></span>
-                <span></span>
-                <span></span>
-              </span>
-            </div>
-
-            {/* Menu */}
-            <div className={`classy-menu ${isMenuOpen ? 'menu-on' : ''}`}>
-              {/* Menu Close Button */}
-              <div className="classycloseIcon" onClick={toggleMenu}>
-                <div className="cross-wrap">
-                  <span className="top"></span>
-                  <span className="bottom"></span>
-                </div>
-              </div>
-
-              {/* Nav Start */}
-              <div className="classynav">
-                <ul id="nav">
-                  {navigation.map((item, index) => (
-                    <motion.li 
-                      key={item.path}
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: 0.1 * index }}
-                      variants={navItemVariants}
-                      whileHover="hover"
-                    >
-                      <NavLink 
-                        to={item.path}
-                        className={({ isActive }) => isActive ? 'active' : ''}
-                      >
-                        {item.label}
-                      </NavLink>
-                    </motion.li>
-                  ))}
-                </ul>
-
-                {/* Register Button - with gold accent on scroll */}
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: 0.5 }}
+          {/* Desktop Navigation */}
+          <nav className="nav-header__nav" ref={navRef}>
+            {/* Animated indicator bar */}
+            <motion.div 
+              className="nav-indicator"
+              animate={{ 
+                left: activeIndicator.left,
+                width: activeIndicator.width,
+              }}
+              transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            />
+            
+            {navigation.map((item, index) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) => 
+                  `nav-link ${isActive ? 'nav-link--active' : ''}`
+                }
+              >
+                <motion.span
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: 0.05 * index }}
                 >
-                  <Button
-                    href={siteConfig.registrationUrl}
-                    external
-                    variant={isScrolled ? 'gold' : 'primary'}
-                    className="mt-3 mt-lg-0 ml-3 ml-lg-5"
-                  >
-                    Register Now
-                  </Button>
-                </motion.div>
-              </div>
-            </div>
+                  {item.label}
+                </motion.span>
+              </NavLink>
+            ))}
           </nav>
-        </div>
-      </div>
 
-      {/* Mobile Menu Overlay */}
+          {/* CTA Button */}
+          <motion.div
+            className="nav-header__cta"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+          >
+            <Button
+              href={siteConfig.registrationUrl}
+              external
+              variant="gold"
+            >
+              Register Now
+            </Button>
+          </motion.div>
+
+          {/* Mobile Menu Toggle */}
+          <button 
+            className={`nav-header__toggle ${isMenuOpen ? 'nav-header__toggle--active' : ''}`}
+            onClick={toggleMenu}
+            aria-label="Toggle menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </motion.header>
+
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            className="menu-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={toggleMenu}
-          />
+          <>
+            {/* Backdrop */}
+            <motion.div
+              className="mobile-menu__backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={toggleMenu}
+            />
+            
+            {/* Menu Panel */}
+            <motion.nav
+              className="mobile-menu"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            >
+              {/* Close Button */}
+              <button className="mobile-menu__close" onClick={toggleMenu}>
+                <span></span>
+                <span></span>
+              </button>
+
+              {/* Mobile Nav Links */}
+              <div className="mobile-menu__nav">
+                {navigation.map((item, index) => (
+                  <motion.div
+                    key={item.path}
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 + index * 0.05 }}
+                  >
+                    <NavLink
+                      to={item.path}
+                      className={({ isActive }) => 
+                        `mobile-menu__link ${isActive ? 'mobile-menu__link--active' : ''}`
+                      }
+                      onClick={toggleMenu}
+                    >
+                      <span className="mobile-menu__link-number">0{index + 1}</span>
+                      <span className="mobile-menu__link-text">{item.label}</span>
+                    </NavLink>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Mobile CTA */}
+              <motion.div
+                className="mobile-menu__cta"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <Button
+                  href={siteConfig.registrationUrl}
+                  external
+                  variant="primary"
+                >
+                  Register Now
+                </Button>
+              </motion.div>
+
+              {/* Decorative Element */}
+              <div className="mobile-menu__decor">
+                <span>TEDx</span>
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
-    </motion.header>
+    </>
   );
 };
 

@@ -18,60 +18,12 @@
   --white: #ffffff;
 }
 
-/* Header Area */
-.header-area {
-  position: absolute;
-  z-index: 100;
-  width: 100%;
-  height: auto;
-  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  background: transparent !important;
-}
+/* =====================================================
+   LEGACY HEADER STYLES - DEPRECATED
+   Using new .nav-header styles in main.scss instead
+   ===================================================== */
 
-/* Override any template styles for nav container */
-.header-area .classy-nav-container {
-  background: transparent !important;
-}
-
-.header-area .classy-navbar {
-  background: transparent !important;
-}
-
-.header-area.sticky {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 9999;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.95)) !important;
-  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(212, 175, 55, 0.1);
-}
-
-.header-area.sticky .classy-nav-container,
-.header-area.sticky .classy-navbar {
-  background: transparent !important;
-}
-
-/* Gold accent line on sticky header */
-.header-area.sticky::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-dark) 100%);
-}
-
-/* Nav link colors for dark header */
-.classynav ul li a {
-  color: var(--white) !important;
-}
-
-.classynav ul li a:hover,
-.classynav ul li a.active {
-  color: var(--gold-primary) !important;
-}
+/* (Old header-area styles removed - now using .nav-header) */
 
 /* Welcome/Hero Area */
 .welcome-area {
