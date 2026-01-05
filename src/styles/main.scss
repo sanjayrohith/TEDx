@@ -141,7 +141,7 @@ body {
   height: 3px;
   background: ds.$gradient-gold;
   margin-bottom: ds.$space-6;
-  border-radius: ds.$radius-full;
+  border-radius: ds.$radius-btn; // Sharp Angular Design
 }
 
 .hero-title {
@@ -212,7 +212,7 @@ body {
   padding: ds.$space-2 ds.$space-4;
   background: rgba(ds.$white, 0.05);
   border: 1px solid rgba(ds.$gold-primary, 0.2);
-  border-radius: ds.$radius-full;
+  border-radius: ds.$radius-btn; // Sharp Angular Design
   font-size: ds.$text-sm;
   color: ds.$gray-300;
   cursor: default;
@@ -306,7 +306,7 @@ body {
   font-weight: ds.$font-semibold;
   text-transform: uppercase;
   letter-spacing: 1px;
-  border-radius: ds.$radius-full;
+  border-radius: ds.$radius-btn; // Sharp Angular Design
   transition: all ds.$transition-base;
   cursor: pointer;
   position: relative;
@@ -538,7 +538,7 @@ body {
     width: 60px;
     height: 3px;
     background: ds.$gradient-gold;
-    border-radius: ds.$radius-full;
+    border-radius: ds.$radius-btn; // Sharp Angular Design
   }
   
   h6 {
@@ -740,7 +740,7 @@ body {
       font-weight: ds.$font-bold;
       text-transform: uppercase;
       letter-spacing: 1px;
-      border-radius: ds.$radius-full;
+      border-radius: ds.$radius-btn; // Sharp Angular Design
     }
   }
 }

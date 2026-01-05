@@ -1148,7 +1148,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-  border-radius: 30px;
+  border-radius: 2px; /* Sharp Angular Design */
   transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
   border: none;
   cursor: pointer;
@@ -1655,7 +1655,7 @@
   padding: 8px 20px;
   background: rgba(212, 175, 55, 0.1);
   border: 1px solid rgba(212, 175, 55, 0.2);
-  border-radius: 30px;
+  border-radius: 2px; /* Sharp Angular Design */
 }
 
 .contact-section-header .section-title {

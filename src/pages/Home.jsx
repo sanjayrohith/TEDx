@@ -76,51 +76,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Contact Area */}
-      <section className="contact-our-area section-padding-100-0">
-        <div className="container">
-          <div className="row">
-            <SectionHeading 
-              subtitle="Have a question?" 
-              title="Get in touch!" 
-              variant={2}
-            />
-          </div>
-
-          <div className="row justify-content-between">
-            <div className="col-12 col-sm-3">
-              <div className="contact-information mb-100">
-                <AnimatedSection>
-                  <div className="single-contact-info">
-                    <p>Address:</p>
-                    <h6>{siteConfig.contact.address.split(',')[0]}<br />{siteConfig.contact.address.split(',').slice(1).join(',')}</h6>
-                  </div>
-                </AnimatedSection>
-                
-                <AnimatedSection delay={0.1}>
-                  <div className="single-contact-info">
-                    <p>Email:</p>
-                    <h6>{siteConfig.contact.email}</h6>
-                  </div>
-                </AnimatedSection>
-                
-                <AnimatedSection delay={0.2}>
-                  <div className="single-contact-info">
-                    <p>Mobile:</p>
-                    <a href={`tel:${siteConfig.contact.phone}`}>
-                      <h6>{siteConfig.contact.phone}</h6>
-                    </a>
-                  </div>
-                </AnimatedSection>
-              </div>
-            </div>
-
-            <div className="col-12 col-sm-8">
-              <ContactForm subject="Form Submitted From Home Page" />
-            </div>
-          </div>
-        </div>
-      </section>
+      
     </>
   );
 };
