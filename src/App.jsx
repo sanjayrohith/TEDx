@@ -13,6 +13,7 @@ import About from './pages/About';
 import Speakers from './pages/Speakers';
 import Sponsors from './pages/Sponsors';
 import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
 
 // Scroll to top on route change
 const ScrollToTop = () => {
@@ -48,6 +49,7 @@ function App() {
           <Route path="/speakers" element={<Speakers />} />
           <Route path="/sponsors" element={<Sponsors />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>
     </Router>
