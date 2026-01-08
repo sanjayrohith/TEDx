@@ -95,7 +95,7 @@ const About = () => {
       accent: '#D4AF37'
     },
     {
-      year: '2024',
+      year: '2025',
       title: 'TEDxCIT',
       subtitle: aboutContent.subtitle,
       description: aboutContent.paragraphs[0],
@@ -410,7 +410,7 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="section-tag section-tag--light">2024 Theme</span>
+            <span className="section-tag section-tag--light">2025 Theme</span>
             <h2>{aboutContent.subtitle}</h2>
             <p>{aboutContent.paragraphs[1]}</p>
             <Button to="/speakers" variant="gold">
