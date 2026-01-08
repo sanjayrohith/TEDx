@@ -1458,6 +1458,523 @@ body {
 }
 
 // =====================================================
+// MODERN SPONSORS PAGE
+// =====================================================
+
+.sponsors-page-modern {
+  background: ds.$black;
+  min-height: 100vh;
+}
+
+.sponsors-main {
+  position: relative;
+  padding: ds.$space-20 0;
+  
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.5;
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Tier Sections
+.sponsors-tier {
+  margin-bottom: ds.$space-16;
+  
+  &__header {
+    text-align: center;
+    margin-bottom: ds.$space-10;
+  }
+  
+  &__badge {
+    display: inline-block;
+    padding: ds.$space-2 ds.$space-8;
+    background: var(--tier-gradient);
+    border-radius: ds.$radius-btn;
+    margin-bottom: ds.$space-3;
+    position: relative;
+    overflow: hidden;
+    
+    // Shimmer animation
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+      );
+      animation: shimmer 3s infinite;
+    }
+    
+    span {
+      position: relative;
+      font-size: ds.$text-sm;
+      font-weight: ds.$font-bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: ds.$black;
+    }
+  }
+  
+  @keyframes shimmer {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+  }
+  
+  &__desc {
+    font-size: ds.$text-base;
+    color: ds.$gray-400;
+  }
+  
+  // Grid layouts
+  &__grid {
+    display: grid;
+    gap: ds.$space-6;
+    
+    &--2col {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 900px;
+      margin: 0 auto;
+      
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    &--3col {
+      grid-template-columns: repeat(3, 1fr);
+      
+      @media (max-width: 992px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    &--4col {
+      grid-template-columns: repeat(4, 1fr);
+      
+      @media (max-width: 992px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+  
+  // Empty state
+  &__empty {
+    grid-column: 1 / -1;
+  }
+}
+
+// Empty Sponsor Card (Placeholder)
+.empty-sponsor-card {
+  text-align: center;
+  padding: ds.$space-12 ds.$space-8;
+  background: rgba(ds.$white, 0.02);
+  border: 2px dashed rgba(var(--tier-color), 0.3);
+  border-radius: ds.$radius-xl;
+  transition: all ds.$transition-base;
+  
+  &:hover {
+    border-color: var(--tier-color);
+    background: rgba(ds.$white, 0.04);
+  }
+  
+  &__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto ds.$space-6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(ds.$white, 0.05);
+    border-radius: 50%;
+    
+    i {
+      font-size: ds.$text-4xl;
+      color: var(--tier-color, ds.$gold-primary);
+    }
+  }
+  
+  h4 {
+    font-size: ds.$text-xl;
+    color: ds.$white;
+    margin-bottom: ds.$space-2;
+  }
+  
+  p {
+    color: ds.$gray-400;
+    margin-bottom: ds.$space-6;
+  }
+}
+
+// Sponsor Card - New Design
+.sponsor-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(ds.$white, 0.05) 0%,
+    rgba(ds.$white, 0.02) 100%
+  );
+  border: 1px solid rgba(ds.$white, 0.1);
+  border-radius: ds.$radius-xl;
+  overflow: hidden;
+  transition: all ds.$transition-base;
+  
+  &__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(var(--tier-color), 0.15) 0%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity ds.$transition-base;
+  }
+  
+  &:hover {
+    border-color: var(--tier-color, ds.$gold-primary);
+    box-shadow: 
+      0 20px 40px rgba(ds.$black, 0.3),
+      0 0 40px rgba(var(--tier-color), 0.1);
+    
+    .sponsor-card__glow {
+      opacity: 1;
+    }
+    
+    .sponsor-card__logo img {
+      filter: grayscale(0%) brightness(1.1);
+      transform: scale(1.05);
+    }
+    
+    .sponsor-card__hover-icon {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+  
+  &__link {
+    display: block;
+    padding: ds.$space-8;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+  }
+  
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: ds.$space-6;
+    min-height: 120px;
+    
+    img {
+      max-width: 100%;
+      max-height: 120px;
+      object-fit: contain;
+      filter: grayscale(20%);
+      transition: all ds.$transition-base;
+    }
+  }
+  
+  &__info {
+    text-align: center;
+  }
+  
+  &__name {
+    font-size: ds.$text-lg;
+    font-weight: ds.$font-semibold;
+    color: ds.$white;
+    margin-bottom: ds.$space-3;
+  }
+  
+  &__tier {
+    display: inline-block;
+    padding: ds.$space-1 ds.$space-4;
+    background: var(--tier-gradient);
+    color: ds.$black;
+    font-size: ds.$text-xs;
+    font-weight: ds.$font-bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: ds.$radius-btn;
+    position: relative;
+    overflow: hidden;
+    
+    // Shimmer effect
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+      );
+      animation: shimmer 3s infinite;
+    }
+  }
+  
+  &__hover-icon {
+    position: absolute;
+    top: ds.$space-4;
+    right: ds.$space-4;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(ds.$white, 0.1);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(10px, -10px);
+    transition: all ds.$transition-base;
+    
+    i {
+      font-size: ds.$text-base;
+      color: ds.$white;
+    }
+  }
+  
+  // Size variants
+  &--large {
+    .sponsor-card__logo {
+      min-height: 180px;
+      
+      img {
+        max-height: 180px;
+      }
+    }
+    
+    .sponsor-card__name {
+      font-size: ds.$text-xl;
+    }
+  }
+  
+  &--medium {
+    .sponsor-card__logo {
+      min-height: 140px;
+      
+      img {
+        max-height: 140px;
+      }
+    }
+  }
+  
+  &--small {
+    .sponsor-card__link {
+      padding: ds.$space-6;
+    }
+    
+    .sponsor-card__logo {
+      min-height: 100px;
+      margin-bottom: ds.$space-4;
+      
+      img {
+        max-height: 100px;
+      }
+    }
+    
+    .sponsor-card__name {
+      font-size: ds.$text-base;
+    }
+  }
+  
+  // Tier-specific glow colors
+  &--platinum {
+    --tier-rgb: 229, 228, 226;
+    
+    &:hover {
+      border-color: #E5E4E2;
+      box-shadow: 
+        0 20px 40px rgba(ds.$black, 0.3),
+        0 0 60px rgba(229, 228, 226, 0.2);
+    }
+  }
+  
+  &--gold {
+    --tier-rgb: 212, 175, 55;
+    
+    &:hover {
+      border-color: ds.$gold-primary;
+      box-shadow: 
+        0 20px 40px rgba(ds.$black, 0.3),
+        0 0 60px rgba(ds.$gold-primary, 0.2);
+    }
+  }
+  
+  &--silver {
+    --tier-rgb: 192, 192, 192;
+    
+    &:hover {
+      border-color: #C0C0C0;
+      box-shadow: 
+        0 20px 40px rgba(ds.$black, 0.3),
+        0 0 60px rgba(192, 192, 192, 0.2);
+    }
+  }
+  
+  &--bronze {
+    --tier-rgb: 205, 127, 50;
+    
+    &:hover {
+      border-color: #CD7F32;
+      box-shadow: 
+        0 20px 40px rgba(ds.$black, 0.3),
+        0 0 60px rgba(205, 127, 50, 0.2);
+    }
+  }
+}
+
+// Sponsors CTA Section
+.sponsors-cta-section {
+  padding: ds.$space-20 0;
+  background: linear-gradient(180deg, ds.$black 0%, ds.$gray-900 100%);
+}
+
+.sponsors-cta-card {
+  position: relative;
+  padding: ds.$space-16 ds.$space-12;
+  background: linear-gradient(
+    135deg,
+    rgba(ds.$gold-primary, 0.1) 0%,
+    rgba(ds.$red-primary, 0.05) 50%,
+    rgba(ds.$white, 0.02) 100%
+  );
+  border: 1px solid rgba(ds.$gold-primary, 0.2);
+  border-radius: ds.$radius-2xl;
+  overflow: hidden;
+  
+  @media (max-width: 768px) {
+    padding: ds.$space-10 ds.$space-6;
+  }
+  
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    
+    h2 {
+      font-size: clamp(ds.$text-3xl, 5vw, ds.$text-4xl);
+      font-weight: ds.$font-bold;
+      color: ds.$white;
+      margin-bottom: ds.$space-4;
+    }
+    
+    > p {
+      font-size: ds.$text-lg;
+      color: ds.$gray-300;
+      line-height: 1.7;
+      margin-bottom: ds.$space-8;
+    }
+  }
+  
+  &__benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ds.$space-6;
+    margin-bottom: ds.$space-10;
+  }
+  
+  &__actions {
+    display: flex;
+    gap: ds.$space-4;
+    flex-wrap: wrap;
+  }
+  
+  &__decor {
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 300px;
+    
+    @media (max-width: 992px) {
+      display: none;
+    }
+  }
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: ds.$space-3;
+  padding: ds.$space-3 ds.$space-5;
+  background: rgba(ds.$white, 0.05);
+  border: 1px solid rgba(ds.$white, 0.1);
+  border-radius: ds.$radius-btn;
+  
+  i {
+    font-size: ds.$text-xl;
+    color: ds.$gold-primary;
+  }
+  
+  span {
+    font-size: ds.$text-sm;
+    font-weight: ds.$font-medium;
+    color: ds.$white;
+  }
+}
+
+// Decorative rings
+.decor-ring {
+  position: absolute;
+  border: 2px dashed rgba(ds.$gold-primary, 0.3);
+  border-radius: 50%;
+  
+  &--1 {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+  }
+  
+  &--2 {
+    width: 70%;
+    height: 70%;
+    top: 15%;
+    left: 15%;
+    border-color: rgba(ds.$red-primary, 0.2);
+  }
+}
+
+.decor-dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: ds.$gold-primary;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: ds.$glow-gold;
+}
+
+// =====================================================
 // MODERN ABOUT PAGE STYLES
 // =====================================================
 
