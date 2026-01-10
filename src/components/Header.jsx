@@ -8,7 +8,6 @@ import Button from './Button';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeIndicator, setActiveIndicator] = useState({ left: 0, width: 0 });
   const navRef = useRef(null);
   const location = useLocation();
 
@@ -25,32 +24,6 @@ const Header = () => {
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location]);
-
-  // Update active indicator position
-  useEffect(() => {
-    const updateIndicator = () => {
-      if (navRef.current) {
-        const activeLink = navRef.current.querySelector('.nav-link--active');
-        if (activeLink) {
-          const navRect = navRef.current.getBoundingClientRect();
-          const linkRect = activeLink.getBoundingClientRect();
-          setActiveIndicator({
-            left: linkRect.left - navRect.left,
-            width: linkRect.width,
-          });
-        }
-      }
-    };
-
-    // Small delay to ensure DOM is ready
-    const timer = setTimeout(updateIndicator, 50);
-    window.addEventListener('resize', updateIndicator);
-    
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateIndicator);
-    };
-  }, [location.pathname]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -80,16 +53,6 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="nav-header__nav" ref={navRef}>
-            {/* Animated indicator bar */}
-            <motion.div 
-              className="nav-indicator"
-              animate={{ 
-                left: activeIndicator.left,
-                width: activeIndicator.width,
-              }}
-              transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            />
-            
             {navigation.map((item, index) => (
               <NavLink
                 key={item.path}

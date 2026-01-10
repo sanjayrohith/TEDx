@@ -38,8 +38,9 @@ body {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: ds.$space-4 0;
+  padding: ds.$space-3 0;
   transition: all ds.$transition-base;
+  background: linear-gradient(180deg, rgba(ds.$black, 0.5) 0%, transparent 100%);
   
   // Glass effect background (initially transparent)
   &::before {
@@ -47,19 +48,21 @@ body {
     position: absolute;
     inset: 0;
     background: transparent;
-    backdrop-filter: blur(0);
+    backdrop-filter: blur(0px);
     transition: all ds.$transition-base;
     z-index: -1;
   }
   
-  // Scrolled state
+  // Scrolled state - Premium dark glass effect
   &--scrolled {
     padding: ds.$space-2 0;
+    background: transparent;
     
     &::before {
-      background: rgba(ds.$black, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(ds.$gold-primary, 0.15);
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(40px);
+      border-bottom: 1px solid rgba(ds.$gold-primary, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     }
   }
   
@@ -76,11 +79,19 @@ body {
   // Logo
   &__logo {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
     
     img {
       height: 50px;
       width: auto;
       transition: transform ds.$transition-fast;
+      filter: drop-shadow(0 0 8px rgba(ds.$gold-primary, 0.3));
+      
+      &:hover {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 12px rgba(ds.$gold-primary, 0.5));
+      }
       
       @media (max-width: 768px) {
         height: 40px;
@@ -92,12 +103,10 @@ body {
   &__nav {
     display: flex;
     align-items: center;
-    gap: ds.$space-1;
+    gap: 0;
     position: relative;
-    padding: ds.$space-1;
-    background: rgba(ds.$white, 0.03);
-    border: 1px solid rgba(ds.$white, 0.06);
-    border-radius: ds.$radius-lg;
+    flex: 1;
+    justify-content: center;
     
     @media (max-width: 992px) {
       display: none;
@@ -119,8 +128,8 @@ body {
     align-items: center;
     width: 44px;
     height: 44px;
-    background: rgba(ds.$white, 0.05);
-    border: 1px solid rgba(ds.$white, 0.1);
+    background: rgba(ds.$red-primary, 0.1);
+    border: 1px solid rgba(ds.$red-primary, 0.3);
     border-radius: ds.$radius-md;
     cursor: pointer;
     gap: 5px;
@@ -140,20 +149,27 @@ body {
     }
     
     &:hover {
-      background: rgba(ds.$white, 0.1);
-      border-color: ds.$gold-primary;
+      background: rgba(ds.$red-primary, 0.2);
+      border-color: ds.$red-primary;
+      
+      span {
+        background: ds.$gold-primary;
+      }
     }
     
     &--active {
+      background: rgba(ds.$red-primary, 0.15);
+      border-color: ds.$red-primary;
+      
       span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
+        transform: rotate(45deg) translate(6px, 6px);
       }
       span:nth-child(2) {
         opacity: 0;
         transform: scaleX(0);
       }
       span:nth-child(3) {
-        transform: rotate(-45deg) translate(5px, -5px);
+        transform: rotate(-45deg) translate(6px, -6px);
       }
     }
   }
@@ -162,49 +178,44 @@ body {
 // Nav Link Styles
 .nav-link {
   position: relative;
-  padding: ds.$space-3 ds.$space-5;
-  font-size: ds.$text-sm;
-  font-weight: ds.$font-medium;
-  color: ds.$gray-300;
+  padding: ds.$space-4 ds.$space-6;
+  font-size: 13px;
+  font-weight: ds.$font-semibold;
+  color: ds.$gray-400;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: color ds.$transition-fast;
-  border-radius: ds.$radius-md;
+  letter-spacing: 1.5px;
+  transition: all ds.$transition-fast;
+  border-radius: 0;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   
   &:hover {
-    color: ds.$white;
+    color: ds.$gold-primary;
   }
   
   &--active {
-    color: ds.$white;
+    color: ds.$gold-primary;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      right: 15%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, ds.$gold-primary, transparent);
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(ds.$gold-primary, 0.5);
+    }
   }
 }
 
-// Animated Indicator Bar
+// Animated Indicator Bar (removed - using underline instead)
 .nav-indicator {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  background: linear-gradient(135deg, rgba(ds.$gold-primary, 0.2) 0%, rgba(ds.$gold-primary, 0.1) 100%);
-  border: 1px solid rgba(ds.$gold-primary, 0.4);
-  border-radius: ds.$radius-md;
-  z-index: 0;
-  pointer-events: none;
-  
-  // Glow effect
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 20%;
-    right: 20%;
-    height: 2px;
-    background: ds.$gold-primary;
-    border-radius: 2px;
-    box-shadow: 0 0 10px ds.$gold-primary, 0 0 20px rgba(ds.$gold-primary, 0.5);
-  }
+  display: none;
 }
 
 // =====================================================
