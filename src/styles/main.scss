@@ -20,6 +20,17 @@ body {
   background-color: ds.$black;
   color: ds.$white;
   overflow-x: hidden;
+  // Mobile-first: base font size for readability
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Prevent horizontal overflow
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 // Custom selection
@@ -28,8 +39,17 @@ body {
   color: ds.$white;
 }
 
+// Reduced motion preference
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 // =====================================================
-// MODERN NAVIGATION HEADER
+// MODERN NAVIGATION HEADER (Mobile-First)
 // =====================================================
 
 .nav-header {
@@ -38,9 +58,10 @@ body {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: ds.$space-3 0;
+  // Mobile-first: smaller padding
+  padding: ds.$space-2 0;
   transition: all ds.$transition-base;
-  background: linear-gradient(180deg, rgba(ds.$black, 0.5) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(ds.$black, 0.7) 0%, transparent 100%);
   
   // Glass effect background (initially transparent)
   &::before {
@@ -59,75 +80,100 @@ body {
     background: transparent;
     
     &::before {
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(40px);
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(ds.$gold-primary, 0.1);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      
+      @include ds.tablet-up {
+        backdrop-filter: blur(40px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
     }
   }
   
   &__container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 ds.$space-6;
+    // Mobile-first: tighter padding
+    padding: 0 ds.$container-padding-mobile;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: ds.$space-8;
+    gap: ds.$space-4;
+    
+    @include ds.tablet-up {
+      padding: 0 ds.$container-padding-tablet;
+      gap: ds.$space-6;
+    }
+    
+    @include ds.desktop-up {
+      padding: 0 ds.$container-padding-desktop;
+      gap: ds.$space-8;
+    }
   }
   
-  // Logo
+  // Logo - Mobile-first
   &__logo {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     
     img {
-      height: 50px;
+      // Mobile: smaller logo
+      height: 36px;
       width: auto;
       transition: transform ds.$transition-fast;
-      filter: drop-shadow(0 0 8px rgba(ds.$gold-primary, 0.3));
+      filter: drop-shadow(0 0 6px rgba(ds.$gold-primary, 0.2));
       
-      &:hover {
-        transform: scale(1.05);
-        filter: drop-shadow(0 0 12px rgba(ds.$gold-primary, 0.5));
+      @include ds.tablet-up {
+        height: 45px;
+        filter: drop-shadow(0 0 8px rgba(ds.$gold-primary, 0.3));
       }
       
-      @media (max-width: 768px) {
-        height: 40px;
+      @include ds.desktop-up {
+        height: 50px;
+        
+        &:hover {
+          transform: scale(1.05);
+          filter: drop-shadow(0 0 12px rgba(ds.$gold-primary, 0.5));
+        }
       }
     }
   }
   
-  // Desktop Navigation
+  // Desktop Navigation - Hidden on mobile by default
   &__nav {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    position: relative;
-    flex: 1;
-    justify-content: center;
-    
-    @media (max-width: 992px) {
-      display: none;
-    }
-  }
-  
-  // CTA Button
-  &__cta {
-    @media (max-width: 992px) {
-      display: none;
-    }
-  }
-  
-  // Mobile Toggle
-  &__toggle {
     display: none;
+    
+    @include ds.laptop-up {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      position: relative;
+      flex: 1;
+      justify-content: center;
+    }
+  }
+  
+  // CTA Button - Hidden on mobile
+  &__cta {
+    display: none;
+    
+    @include ds.laptop-up {
+      display: block;
+    }
+  }
+  
+  // Mobile Toggle - Visible on mobile, hidden on desktop
+  &__toggle {
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 44px;
-    height: 44px;
+    // Touch-friendly minimum size
+    width: ds.$touch-target-min;
+    height: ds.$touch-target-min;
     background: rgba(ds.$red-primary, 0.1);
     border: 1px solid rgba(ds.$red-primary, 0.3);
     border-radius: ds.$radius-md;
@@ -135,8 +181,8 @@ body {
     gap: 5px;
     transition: all ds.$transition-fast;
     
-    @media (max-width: 992px) {
-      display: flex;
+    @include ds.laptop-up {
+      display: none;
     }
     
     span {
@@ -148,7 +194,7 @@ body {
       transform-origin: center;
     }
     
-    &:hover {
+    &:hover, &:active {
       background: rgba(ds.$red-primary, 0.2);
       border-color: ds.$red-primary;
       
@@ -175,10 +221,11 @@ body {
   }
 }
 
-// Nav Link Styles
+// Nav Link Styles (Desktop only)
 .nav-link {
   position: relative;
-  padding: ds.$space-4 ds.$space-6;
+  // Touch-friendly padding
+  padding: ds.$space-4 ds.$space-5;
   font-size: 13px;
   font-weight: ds.$font-semibold;
   color: ds.$gray-400;
@@ -191,6 +238,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: ds.$touch-target-min;
+  
+  @include ds.desktop-up {
+    padding: ds.$space-4 ds.$space-6;
+  }
   
   &:hover {
     color: ds.$gold-primary;
@@ -219,7 +271,7 @@ body {
 }
 
 // =====================================================
-// MOBILE MENU
+// MOBILE MENU (Mobile-First)
 // =====================================================
 
 .mobile-menu {
@@ -227,29 +279,39 @@ body {
   top: 0;
   right: 0;
   bottom: 0;
+  // Mobile: Full width on small screens
   width: 100%;
-  max-width: 400px;
+  max-width: 100%;
   background: linear-gradient(135deg, ds.$gray-900 0%, ds.$black 100%);
-  border-left: 1px solid rgba(ds.$gold-primary, 0.2);
+  border-left: none;
   z-index: 1001;
   display: flex;
   flex-direction: column;
-  padding: ds.$space-8;
+  // Mobile-first: safe padding
+  padding: ds.$space-6;
+  padding-top: ds.$space-8;
+  
+  @include ds.mobile-up {
+    max-width: 380px;
+    border-left: 1px solid rgba(ds.$gold-primary, 0.2);
+    padding: ds.$space-8;
+  }
   
   &__backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(ds.$black, 0.8);
-    backdrop-filter: blur(5px);
+    background: rgba(ds.$black, 0.85);
+    backdrop-filter: blur(8px);
     z-index: 1000;
   }
   
   &__close {
     position: absolute;
-    top: ds.$space-6;
-    right: ds.$space-6;
-    width: 44px;
-    height: 44px;
+    top: ds.$space-4;
+    right: ds.$space-4;
+    // Touch-friendly size
+    width: ds.$touch-target-min;
+    height: ds.$touch-target-min;
     background: rgba(ds.$white, 0.05);
     border: 1px solid rgba(ds.$white, 0.1);
     border-radius: ds.$radius-md;
@@ -259,7 +321,12 @@ body {
     justify-content: center;
     transition: all ds.$transition-fast;
     
-    &:hover {
+    @include ds.mobile-up {
+      top: ds.$space-6;
+      right: ds.$space-6;
+    }
+    
+    &:hover, &:active {
       background: rgba(ds.$red-primary, 0.2);
       border-color: ds.$red-primary;
     }
@@ -285,20 +352,32 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: ds.$space-2;
-    padding: ds.$space-16 0;
+    gap: ds.$space-1;
+    padding: ds.$space-12 0;
+    
+    @include ds.mobile-up {
+      gap: ds.$space-2;
+      padding: ds.$space-16 0;
+    }
   }
   
   &__link {
     display: flex;
     align-items: center;
-    gap: ds.$space-4;
-    padding: ds.$space-4 ds.$space-6;
+    gap: ds.$space-3;
+    // Mobile: larger touch targets
+    padding: ds.$space-4;
+    min-height: ds.$touch-target-min;
     text-decoration: none;
     border-radius: ds.$radius-md;
     transition: all ds.$transition-base;
     
-    &:hover {
+    @include ds.mobile-up {
+      gap: ds.$space-4;
+      padding: ds.$space-4 ds.$space-6;
+    }
+    
+    &:hover, &:active {
       background: rgba(ds.$white, 0.05);
       
       .mobile-menu__link-number {
@@ -333,12 +412,17 @@ body {
     }
     
     &-text {
-      font-size: ds.$text-2xl;
+      // Mobile: slightly smaller text
+      font-size: ds.$text-xl;
       font-weight: ds.$font-semibold;
       color: ds.$gray-300;
       text-transform: uppercase;
       letter-spacing: 2px;
       transition: all ds.$transition-base;
+      
+      @include ds.mobile-up {
+        font-size: ds.$text-2xl;
+      }
     }
   }
   
@@ -349,20 +433,34 @@ body {
     .btn {
       width: 100%;
       justify-content: center;
+      // Ensure touch-friendly button
+      min-height: 50px;
     }
   }
   
   &__decor {
     position: absolute;
-    bottom: ds.$space-8;
-    right: ds.$space-8;
+    bottom: ds.$space-6;
+    right: ds.$space-6;
+    // Hide on very small screens
+    display: none;
+    
+    @include ds.mobile-up {
+      display: block;
+      bottom: ds.$space-8;
+      right: ds.$space-8;
+    }
     
     span {
-      font-size: 120px;
+      font-size: 80px;
       font-weight: ds.$font-bold;
       color: rgba(ds.$white, 0.02);
       line-height: 1;
       user-select: none;
+      
+      @include ds.mobile-up {
+        font-size: 120px;
+      }
     }
   }
 }
@@ -380,6 +478,17 @@ body {
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
+  
+  // Simplify or hide on mobile for performance
+  opacity: 0.4;
+  
+  @include ds.tablet-up {
+    opacity: 0.6;
+  }
+  
+  @include ds.laptop-up {
+    opacity: 0.8;
+  }
 
   &--hero {
     .geometric-svg {
@@ -388,7 +497,15 @@ body {
       left: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.8;
+      opacity: 1;
+    }
+  }
+  
+  // Respect reduced motion
+  @media (prefers-reduced-motion: reduce) {
+    svg * {
+      animation: none !important;
+      transition: none !important;
     }
   }
 }
@@ -399,6 +516,13 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
+  
+  // Hide particles on mobile for performance
+  display: none;
+  
+  @include ds.tablet-up {
+    display: block;
+  }
   
   .particle {
     position: absolute;
@@ -420,8 +544,18 @@ body {
 
 .geometric-divider {
   position: relative;
-  height: 100px;
-  margin: ds.$space-16 0;
+  height: 60px;
+  margin: ds.$space-8 0;
+  
+  @include ds.tablet-up {
+    height: 80px;
+    margin: ds.$space-12 0;
+  }
+  
+  @include ds.laptop-up {
+    height: 100px;
+    margin: ds.$space-16 0;
+  }
   
   svg {
     width: 100%;
@@ -431,9 +565,28 @@ body {
 
 .geometric-accent {
   position: absolute;
-  width: 200px;
-  height: 200px;
-  opacity: 0.3;
+  width: 120px;
+  height: 120px;
+  opacity: 0.2;
+  
+  // Hide on small mobile
+  display: none;
+  
+  @include ds.mobile-up {
+    display: block;
+  }
+  
+  @include ds.tablet-up {
+    width: 160px;
+    height: 160px;
+    opacity: 0.25;
+  }
+  
+  @include ds.laptop-up {
+    width: 200px;
+    height: 200px;
+    opacity: 0.3;
+  }
   
   svg {
     width: 100%;
@@ -442,7 +595,7 @@ body {
 }
 
 // =====================================================
-// HERO SECTION ENHANCEMENTS
+// HERO SECTION ENHANCEMENTS (Mobile-First)
 // =====================================================
 
 .welcome-area {
@@ -452,6 +605,8 @@ body {
   .swiper {
     width: 100%;
     height: 100vh;
+    // Minimum height for very short screens
+    min-height: 600px;
   }
   
   .swiper-slide {
@@ -460,35 +615,108 @@ body {
     justify-content: center;
   }
 
-  // Swiper pagination with gold accent
+  // Swiper pagination with gold accent - larger on mobile for touch
   .swiper-pagination-bullet {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     background: rgba(ds.$white, 0.3);
     opacity: 1;
     transition: all ds.$transition-base;
     
+    @include ds.tablet-up {
+      width: 12px;
+      height: 12px;
+    }
+    
     &-active {
       background: ds.$gold-primary;
-      transform: scale(1.2);
+      transform: scale(1.3);
       box-shadow: ds.$glow-gold;
     }
   }
 }
 
+// Hero content wrapper - Mobile-first flexbox layout
+.hero-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: ds.$space-8;
+  padding: ds.$space-4;
+  padding-top: 80px; // Account for fixed header
+  min-height: 100vh;
+  
+  @include ds.tablet-up {
+    flex-direction: row;
+    gap: ds.$space-6;
+    padding: ds.$space-6;
+    padding-top: ds.$space-6;
+  }
+  
+  @include ds.desktop-up {
+    gap: ds.$space-8;
+    padding: ds.$space-8;
+  }
+}
+
+// Hero text section - full width on mobile, half on desktop
+.hero-text-section {
+  width: 100%;
+  text-align: center;
+  
+  @include ds.tablet-up {
+    width: 55%;
+    text-align: left;
+  }
+  
+  @include ds.desktop-up {
+    width: 50%;
+  }
+}
+
+// Hero countdown section - full width on mobile, half on desktop
+.hero-countdown-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  
+  @include ds.tablet-up {
+    width: 45%;
+  }
+  
+  @include ds.desktop-up {
+    width: 50%;
+  }
+}
+
 .hero-accent-line {
-  height: 3px;
+  // Mobile: smaller line
+  height: 2px;
+  width: 40px;
   background: ds.$gradient-gold;
-  margin-bottom: ds.$space-6;
-  border-radius: ds.$radius-btn; // Sharp Angular Design
+  margin-bottom: ds.$space-4;
+  border-radius: ds.$radius-btn;
+  
+  @include ds.tablet-up {
+    height: 3px;
+    width: 60px;
+    margin-bottom: ds.$space-6;
+  }
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 5vw, ds.$text-6xl);
+  // Mobile-first fluid typography
+  font-size: clamp(1.75rem, 6vw, ds.$text-6xl);
   font-weight: ds.$font-bold;
   color: ds.$white;
-  line-height: 1.1;
-  margin-bottom: ds.$space-8;
+  line-height: 1.15;
+  margin-bottom: ds.$space-6;
+  
+  @include ds.tablet-up {
+    line-height: 1.1;
+    margin-bottom: ds.$space-8;
+  }
   
   .text-gradient-red {
     display: inline;
@@ -510,27 +738,52 @@ body {
 .hero-subtitle-wrapper {
   display: flex;
   align-items: center;
-  gap: ds.$space-4;
-  margin-bottom: ds.$space-8;
+  gap: ds.$space-2;
+  margin-bottom: ds.$space-6;
+  flex-wrap: wrap;
+  
+  @include ds.tablet-up {
+    gap: ds.$space-4;
+    margin-bottom: ds.$space-8;
+    flex-wrap: nowrap;
+  }
 }
 
 .hero-subtitle {
   display: inline-block;
-  padding: ds.$space-3 ds.$space-6;
+  // Mobile: smaller padding
+  padding: ds.$space-2 ds.$space-4;
   background: rgba(ds.$gold-primary, 0.1);
   border: 1px solid rgba(ds.$gold-primary, 0.3);
   color: ds.$white;
-  font-size: ds.$text-sm;
+  font-size: ds.$text-xs;
   font-weight: ds.$font-semibold;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   margin: 0;
+  
+  @include ds.tablet-up {
+    padding: ds.$space-3 ds.$space-6;
+    font-size: ds.$text-sm;
+    letter-spacing: 2px;
+  }
 }
 
 .hero-subtitle-line {
-  flex: 0 0 40px;
+  flex: 0 0 20px;
   height: 1px;
   background: linear-gradient(90deg, ds.$gold-primary, transparent);
+  // Hide on very small screens
+  display: none;
+  
+  @include ds.mobile-up {
+    display: block;
+    flex: 0 0 30px;
+  }
+  
+  @include ds.tablet-up {
+    flex: 0 0 40px;
+  }
   
   &:last-child {
     background: linear-gradient(90deg, transparent, ds.$gold-primary);
@@ -539,25 +792,52 @@ body {
 
 .hero-btn-group {
   display: flex;
-  gap: ds.$space-4;
+  gap: ds.$space-3;
   flex-wrap: wrap;
-  margin-bottom: ds.$space-8;
+  margin-bottom: ds.$space-6;
+  // Mobile: stack buttons vertically
+  flex-direction: column;
+  
+  @include ds.mobile-up {
+    flex-direction: row;
+    gap: ds.$space-4;
+    margin-bottom: ds.$space-8;
+  }
+  
+  // Make buttons full width on mobile
+  .btn {
+    width: 100%;
+    justify-content: center;
+    
+    @include ds.mobile-up {
+      width: auto;
+    }
+  }
 }
 
 .hero-date-badge {
   display: inline-flex;
   align-items: center;
   gap: ds.$space-2;
-  padding: ds.$space-2 ds.$space-4;
+  padding: ds.$space-2 ds.$space-3;
   background: rgba(ds.$white, 0.05);
   border: 1px solid rgba(ds.$gold-primary, 0.2);
-  border-radius: ds.$radius-btn; // Sharp Angular Design
-  font-size: ds.$text-sm;
+  border-radius: ds.$radius-btn;
+  font-size: ds.$text-xs;
   color: ds.$gray-300;
   cursor: default;
   
+  @include ds.tablet-up {
+    padding: ds.$space-2 ds.$space-4;
+    font-size: ds.$text-sm;
+  }
+  
   .badge-icon {
-    font-size: ds.$text-base;
+    font-size: ds.$text-sm;
+    
+    @include ds.tablet-up {
+      font-size: ds.$text-base;
+    }
   }
   
   .badge-text {
@@ -569,6 +849,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  // Hide on mobile to save space
+  display: none;
+  
+  @include ds.tablet-up {
+    display: flex;
+  }
 }
 
 .hero-image-wrapper {
@@ -587,17 +873,22 @@ body {
   pointer-events: none;
 }
 
-// Enhanced Scroll Indicator
+// Enhanced Scroll Indicator - Hide on mobile
 .scroll-indicator {
   position: absolute;
-  bottom: ds.$space-10;
+  bottom: ds.$space-6;
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: ds.$space-2;
   z-index: 10;
+  
+  @include ds.tablet-up {
+    display: flex;
+    bottom: ds.$space-10;
+  }
   
   .scroll-text {
     font-size: ds.$text-xs;
@@ -632,7 +923,7 @@ body {
 }
 
 // =====================================================
-// BUTTON ENHANCEMENTS
+// BUTTON ENHANCEMENTS (Mobile-First)
 // =====================================================
 
 .btn {
@@ -640,17 +931,23 @@ body {
   align-items: center;
   justify-content: center;
   gap: ds.$space-2;
-  padding: ds.$space-3 ds.$space-8;
+  // Mobile-first: touch-friendly minimum height
+  min-height: ds.$touch-target-min;
+  padding: ds.$space-3 ds.$space-6;
   font-size: ds.$text-sm;
   font-weight: ds.$font-semibold;
   text-transform: uppercase;
   letter-spacing: 1px;
-  border-radius: ds.$radius-btn; // Sharp Angular Design
+  border-radius: ds.$radius-btn;
   transition: all ds.$transition-base;
   cursor: pointer;
   position: relative;
   overflow: hidden;
   text-decoration: none;
+  
+  @include ds.tablet-up {
+    padding: ds.$space-3 ds.$space-8;
+  }
   
   .btn-text {
     position: relative;
@@ -795,36 +1092,54 @@ body {
 }
 
 // =====================================================
-// COUNTDOWN TIMER
+// COUNTDOWN TIMER (Mobile-First)
 // =====================================================
 
 .countdown-display {
   display: flex;
   justify-content: center;
-  gap: ds.$space-6;
+  gap: ds.$space-3;
   flex-wrap: wrap;
+  
+  @include ds.tablet-up {
+    gap: ds.$space-6;
+  }
 }
 
 .single-countdown {
   text-align: center;
-  min-width: 100px;
-  padding: ds.$space-6;
+  // Mobile-first: smaller minimum width
+  min-width: 70px;
+  flex: 1;
+  max-width: 120px;
+  padding: ds.$space-4;
   background: rgba(ds.$white, 0.02);
   border: 1px solid rgba(ds.$gold-primary, 0.2);
-  border-radius: ds.$radius-lg;
+  border-radius: ds.$radius-md;
   position: relative;
   overflow: hidden;
   
-  // Decorative corner
+  @include ds.tablet-up {
+    min-width: 100px;
+    padding: ds.$space-6;
+    border-radius: ds.$radius-lg;
+  }
+  
+  // Decorative corner - smaller on mobile
   &::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
-    width: 30px;
-    height: 30px;
+    width: 15px;
+    height: 15px;
     border-top: 2px solid ds.$gold-primary;
     border-left: 2px solid ds.$gold-primary;
+    
+    @include ds.tablet-up {
+      width: 30px;
+      height: 30px;
+    }
   }
   
   &::after {
@@ -832,66 +1147,99 @@ body {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 30px;
-    height: 30px;
+    width: 15px;
+    height: 15px;
     border-bottom: 2px solid ds.$red-primary;
     border-right: 2px solid ds.$red-primary;
+    
+    @include ds.tablet-up {
+      width: 30px;
+      height: 30px;
+    }
   }
   
   h2 {
-    font-size: ds.$text-5xl;
+    // Mobile-first: smaller countdown numbers
+    font-size: ds.$text-3xl;
     font-weight: ds.$font-bold;
     background: ds.$gradient-red;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: ds.$space-2;
+    margin-bottom: ds.$space-1;
     line-height: 1;
+    
+    @include ds.tablet-up {
+      font-size: ds.$text-5xl;
+      margin-bottom: ds.$space-2;
+    }
   }
   
   p {
-    font-size: ds.$text-xs;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     color: ds.$gold-primary;
     margin: 0;
+    
+    @include ds.tablet-up {
+      font-size: ds.$text-xs;
+      letter-spacing: 2px;
+    }
   }
 }
 
 // =====================================================
-// SECTION HEADINGS
+// SECTION HEADINGS (Mobile-First)
 // =====================================================
 
 .section-heading {
-  margin-bottom: ds.$space-16;
+  margin-bottom: ds.$space-10;
   text-align: center;
   position: relative;
   
-  // Decorative element
+  @include ds.tablet-up {
+    margin-bottom: ds.$space-16;
+  }
+  
+  // Decorative element - positioned properly
   &::before {
     content: '';
     position: absolute;
-    top: -20px;
+    top: -15px;
     left: 50%;
     transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
+    width: 40px;
+    height: 2px;
     background: ds.$gradient-gold;
-    border-radius: ds.$radius-btn; // Sharp Angular Design
+    border-radius: ds.$radius-btn;
+    
+    @include ds.tablet-up {
+      top: -20px;
+      width: 60px;
+      height: 3px;
+    }
   }
   
   h6 {
     color: ds.$gold-primary;
-    font-size: ds.$text-sm;
+    font-size: ds.$text-xs;
     font-weight: ds.$font-semibold;
     text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: ds.$space-3;
+    letter-spacing: 2px;
+    margin-bottom: ds.$space-2;
+    
+    @include ds.tablet-up {
+      font-size: ds.$text-sm;
+      letter-spacing: 3px;
+      margin-bottom: ds.$space-3;
+    }
   }
   
   h2 {
     color: ds.$white;
-    font-size: clamp(ds.$text-3xl, 4vw, ds.$text-5xl);
+    // Mobile-first fluid typography
+    font-size: clamp(1.5rem, 5vw, ds.$text-5xl);
     font-weight: ds.$font-bold;
     line-height: 1.2;
     
@@ -913,17 +1261,22 @@ body {
 }
 
 // =====================================================
-// SPEAKER CARDS
+// SPEAKER CARDS (Mobile-First)
 // =====================================================
 
 .single-speaker-area {
-  margin-bottom: ds.$space-8;
+  margin-bottom: ds.$space-6;
   background: rgba(ds.$white, 0.02);
   border: 1px solid rgba(ds.$gold-primary, 0.1);
-  border-radius: ds.$radius-lg;
+  border-radius: ds.$radius-md;
   overflow: hidden;
   transition: all ds.$transition-base ds.$ease-out-quart;
   position: relative;
+  
+  @include ds.tablet-up {
+    margin-bottom: ds.$space-8;
+    border-radius: ds.$radius-lg;
+  }
   
   // Gold accent line on top
   &::before {
@@ -939,15 +1292,18 @@ body {
     transition: transform ds.$transition-base ds.$ease-out-quart;
   }
   
-  &:hover {
-    transform: translateY(-10px);
-    border-color: rgba(ds.$gold-primary, 0.3);
-    box-shadow: 
-      0 20px 40px rgba(0, 0, 0, 0.4),
-      0 0 30px rgba(ds.$gold-primary, 0.1);
-    
-    &::before {
-      transform: scaleX(1);
+  // Only apply hover effects on devices that support hover
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-10px);
+      border-color: rgba(ds.$gold-primary, 0.3);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(ds.$gold-primary, 0.1);
+      
+      &::before {
+        transform: scaleX(1);
+      }
     }
   }
   
@@ -974,27 +1330,38 @@ body {
     }
   }
   
-  &:hover .speaker-single-thumb {
-    img {
-      transform: scale(1.08);
-    }
-    
-    &::after {
-      opacity: 1;
+  @media (hover: hover) {
+    &:hover .speaker-single-thumb {
+      img {
+        transform: scale(1.08);
+      }
+      
+      &::after {
+        opacity: 1;
+      }
     }
   }
   
   .speaker-info {
-    padding: ds.$space-6;
+    padding: ds.$space-4;
     text-align: center;
     background: linear-gradient(to bottom, rgba(ds.$black, 0.9), rgba(ds.$black, 0.95));
     border-top: 1px solid rgba(ds.$gold-primary, 0.1);
     
+    @include ds.tablet-up {
+      padding: ds.$space-6;
+    }
+    
     h5 {
       color: ds.$white;
-      font-size: ds.$text-lg;
+      font-size: ds.$text-base;
       font-weight: ds.$font-semibold;
-      margin-bottom: ds.$space-2;
+      margin-bottom: ds.$space-1;
+      
+      @include ds.tablet-up {
+        font-size: ds.$text-lg;
+        margin-bottom: ds.$space-2;
+      }
     }
     
     p {
@@ -1316,13 +1683,24 @@ body {
 // BREADCRUMB AREA
 // =====================================================
 
+// Breadcrumb Area - Mobile-First
 .breadcrumb-area {
-  min-height: 400px;
+  min-height: 200px;
   display: flex;
   align-items: center;
   background-size: cover;
   background-position: center;
   position: relative;
+  padding: ds.$space-8 0;
+  
+  @include ds.tablet-up {
+    min-height: 300px;
+    padding: ds.$space-10 0;
+  }
+  
+  @include ds.laptop-up {
+    min-height: 400px;
+  }
   
   &::before {
     content: '';
@@ -1333,10 +1711,19 @@ body {
     height: 100%;
     background: linear-gradient(
       135deg, 
-      rgba(ds.$black, 0.85) 0%, 
-      rgba(ds.$red-dark, 0.6) 50%,
-      rgba(ds.$gold-dark, 0.3) 100%
+      rgba(ds.$black, 0.9) 0%, 
+      rgba(ds.$red-dark, 0.7) 50%,
+      rgba(ds.$gold-dark, 0.35) 100%
     );
+    
+    @include ds.tablet-up {
+      background: linear-gradient(
+        135deg, 
+        rgba(ds.$black, 0.85) 0%, 
+        rgba(ds.$red-dark, 0.6) 50%,
+        rgba(ds.$gold-dark, 0.3) 100%
+      );
+    }
   }
   
   // Geometric accent
@@ -1346,46 +1733,81 @@ body {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 4px;
+    height: 3px;
     background: ds.$gradient-gold;
+    
+    @include ds.tablet-up {
+      height: 4px;
+    }
   }
   
   .breadcrumb-content {
     position: relative;
     z-index: 1;
     text-align: center;
+    padding: 0 ds.$space-4;
+    
+    @include ds.tablet-up {
+      padding: 0;
+    }
     
     .page-title {
       color: ds.$white;
-      font-size: clamp(ds.$text-3xl, 5vw, ds.$text-5xl);
+      font-size: ds.$text-2xl;
       font-weight: ds.$font-bold;
-      margin-bottom: ds.$space-4;
+      margin-bottom: ds.$space-3;
+      
+      @include ds.tablet-up {
+        font-size: ds.$text-4xl;
+        margin-bottom: ds.$space-4;
+      }
+      
+      @include ds.laptop-up {
+        font-size: ds.$text-5xl;
+      }
       
       // Decorative line below
       &::after {
         content: '';
         display: block;
-        width: 80px;
-        height: 3px;
+        width: 50px;
+        height: 2px;
         background: ds.$gradient-gold;
-        margin: ds.$space-4 auto 0;
+        margin: ds.$space-3 auto 0;
+        
+        @include ds.tablet-up {
+          width: 80px;
+          height: 3px;
+          margin-top: ds.$space-4;
+        }
       }
     }
     
     .breadcrumb {
       background: transparent;
       justify-content: center;
+      padding: 0;
+      margin: 0;
       
       .breadcrumb-item {
         color: rgba(ds.$white, 0.7);
-        font-size: ds.$text-sm;
+        font-size: ds.$text-xs;
+        
+        @include ds.tablet-up {
+          font-size: ds.$text-sm;
+        }
         
         a {
           color: ds.$white;
           transition: color ds.$transition-fast;
+          min-height: ds.$touch-target-min;
+          display: inline-flex;
+          align-items: center;
           
-          &:hover {
-            color: ds.$gold-primary;
+          @media (hover: hover) {
+            &:hover {
+              color: ds.$gold-primary;
+            }
           }
         }
         
@@ -1595,49 +2017,80 @@ body {
   }
 }
 
-// Empty Sponsor Card (Placeholder)
+// Empty Sponsor Card (Placeholder) - Mobile-First
 .empty-sponsor-card {
   text-align: center;
-  padding: ds.$space-12 ds.$space-8;
+  padding: ds.$space-8 ds.$space-4;
   background: rgba(ds.$white, 0.02);
   border: 2px dashed rgba(var(--tier-color), 0.3);
-  border-radius: ds.$radius-xl;
+  border-radius: ds.$radius-lg;
   transition: all ds.$transition-base;
   
-  &:hover {
-    border-color: var(--tier-color);
-    background: rgba(ds.$white, 0.04);
+  @include ds.tablet-up {
+    padding: ds.$space-10 ds.$space-6;
+    border-radius: ds.$radius-xl;
+  }
+  
+  @include ds.laptop-up {
+    padding: ds.$space-12 ds.$space-8;
+  }
+  
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--tier-color);
+      background: rgba(ds.$white, 0.04);
+    }
   }
   
   &__icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto ds.$space-6;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto ds.$space-4;
     display: flex;
     align-items: center;
     justify-content: center;
     background: rgba(ds.$white, 0.05);
     border-radius: 50%;
     
+    @include ds.tablet-up {
+      width: 80px;
+      height: 80px;
+      margin-bottom: ds.$space-6;
+    }
+    
     i {
-      font-size: ds.$text-4xl;
+      font-size: ds.$text-2xl;
       color: var(--tier-color, ds.$gold-primary);
+      
+      @include ds.tablet-up {
+        font-size: ds.$text-4xl;
+      }
     }
   }
   
   h4 {
-    font-size: ds.$text-xl;
+    font-size: ds.$text-lg;
     color: ds.$white;
     margin-bottom: ds.$space-2;
+    
+    @include ds.tablet-up {
+      font-size: ds.$text-xl;
+    }
   }
   
   p {
     color: ds.$gray-400;
-    margin-bottom: ds.$space-6;
+    margin-bottom: ds.$space-4;
+    font-size: ds.$text-sm;
+    
+    @include ds.tablet-up {
+      font-size: ds.$text-base;
+      margin-bottom: ds.$space-6;
+    }
   }
 }
 
-// Sponsor Card - New Design
+// Sponsor Card - Mobile-First Design
 .sponsor-card {
   position: relative;
   background: linear-gradient(
@@ -1646,9 +2099,13 @@ body {
     rgba(ds.$white, 0.02) 100%
   );
   border: 1px solid rgba(ds.$white, 0.1);
-  border-radius: ds.$radius-xl;
+  border-radius: ds.$radius-lg;
   overflow: hidden;
   transition: all ds.$transition-base;
+  
+  @include ds.tablet-up {
+    border-radius: ds.$radius-xl;
+  }
   
   &__glow {
     position: absolute;
@@ -1662,48 +2119,86 @@ body {
     transition: opacity ds.$transition-base;
   }
   
-  &:hover {
-    border-color: var(--tier-color, ds.$gold-primary);
-    box-shadow: 
-      0 20px 40px rgba(ds.$black, 0.3),
-      0 0 40px rgba(var(--tier-color), 0.1);
-    
-    .sponsor-card__glow {
-      opacity: 1;
+  // Hover effects only on devices with hover capability
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--tier-color, ds.$gold-primary);
+      box-shadow: 
+        0 20px 40px rgba(ds.$black, 0.3),
+        0 0 40px rgba(var(--tier-color), 0.1);
+      
+      .sponsor-card__glow {
+        opacity: 1;
+      }
+      
+      .sponsor-card__logo img {
+        filter: grayscale(0%) brightness(1.1);
+        transform: scale(1.05);
+      }
+      
+      .sponsor-card__hover-icon {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
     }
-    
-    .sponsor-card__logo img {
-      filter: grayscale(0%) brightness(1.1);
-      transform: scale(1.05);
-    }
-    
-    .sponsor-card__hover-icon {
-      opacity: 1;
-      transform: translate(0, 0);
+  }
+  
+  // Touch feedback for mobile
+  @media (hover: none) {
+    &:active {
+      transform: scale(0.98);
+      border-color: var(--tier-color, ds.$gold-primary);
     }
   }
   
   &__link {
     display: block;
-    padding: ds.$space-8;
+    padding: ds.$space-4;
     text-decoration: none;
     position: relative;
     z-index: 1;
+    min-height: ds.$touch-target-min;
+    
+    @include ds.tablet-up {
+      padding: ds.$space-6;
+    }
+    
+    @include ds.laptop-up {
+      padding: ds.$space-8;
+    }
   }
   
   &__logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: ds.$space-6;
-    min-height: 120px;
+    margin-bottom: ds.$space-4;
+    min-height: 80px;
+    
+    @include ds.tablet-up {
+      min-height: 100px;
+      margin-bottom: ds.$space-5;
+    }
+    
+    @include ds.laptop-up {
+      min-height: 120px;
+      margin-bottom: ds.$space-6;
+    }
     
     img {
       max-width: 100%;
-      max-height: 120px;
+      max-height: 80px;
       object-fit: contain;
       filter: grayscale(20%);
       transition: all ds.$transition-base;
+      
+      @include ds.tablet-up {
+        max-height: 100px;
+      }
+      
+      @include ds.laptop-up {
+        max-height: 120px;
+      }
     }
   }
   
@@ -1712,24 +2207,35 @@ body {
   }
   
   &__name {
-    font-size: ds.$text-lg;
+    font-size: ds.$text-base;
     font-weight: ds.$font-semibold;
     color: ds.$white;
-    margin-bottom: ds.$space-3;
+    margin-bottom: ds.$space-2;
+    
+    @include ds.tablet-up {
+      font-size: ds.$text-lg;
+      margin-bottom: ds.$space-3;
+    }
   }
   
   &__tier {
     display: inline-block;
-    padding: ds.$space-1 ds.$space-4;
+    padding: ds.$space-1 ds.$space-3;
     background: var(--tier-gradient);
     color: ds.$black;
-    font-size: ds.$text-xs;
+    font-size: 10px;
     font-weight: ds.$font-bold;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     border-radius: ds.$radius-btn;
     position: relative;
     overflow: hidden;
+    
+    @include ds.tablet-up {
+      padding: ds.$space-1 ds.$space-4;
+      font-size: ds.$text-xs;
+      letter-spacing: 1px;
+    }
     
     // Shimmer effect
     &::before {
@@ -1751,10 +2257,10 @@ body {
   
   &__hover-icon {
     position: absolute;
-    top: ds.$space-4;
-    right: ds.$space-4;
-    width: 36px;
-    height: 36px;
+    top: ds.$space-2;
+    right: ds.$space-2;
+    width: ds.$touch-target-min;
+    height: ds.$touch-target-min;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1764,53 +2270,129 @@ body {
     transform: translate(10px, -10px);
     transition: all ds.$transition-base;
     
+    @include ds.tablet-up {
+      top: ds.$space-4;
+      right: ds.$space-4;
+      width: 36px;
+      height: 36px;
+    }
+    
     i {
-      font-size: ds.$text-base;
+      font-size: ds.$text-sm;
       color: ds.$white;
+      
+      @include ds.tablet-up {
+        font-size: ds.$text-base;
+      }
     }
   }
   
-  // Size variants
+  // Size variants - Mobile-First
   &--large {
     .sponsor-card__logo {
-      min-height: 180px;
+      min-height: 120px;
       
       img {
-        max-height: 180px;
+        max-height: 120px;
+      }
+      
+      @include ds.tablet-up {
+        min-height: 150px;
+        
+        img {
+          max-height: 150px;
+        }
+      }
+      
+      @include ds.laptop-up {
+        min-height: 180px;
+        
+        img {
+          max-height: 180px;
+        }
       }
     }
     
     .sponsor-card__name {
-      font-size: ds.$text-xl;
+      font-size: ds.$text-lg;
+      
+      @include ds.tablet-up {
+        font-size: ds.$text-xl;
+      }
     }
   }
   
   &--medium {
     .sponsor-card__logo {
-      min-height: 140px;
+      min-height: 100px;
       
       img {
-        max-height: 140px;
+        max-height: 100px;
+      }
+      
+      @include ds.tablet-up {
+        min-height: 120px;
+        
+        img {
+          max-height: 120px;
+        }
+      }
+      
+      @include ds.laptop-up {
+        min-height: 140px;
+        
+        img {
+          max-height: 140px;
+        }
       }
     }
   }
   
   &--small {
     .sponsor-card__link {
-      padding: ds.$space-6;
+      padding: ds.$space-3;
+      
+      @include ds.tablet-up {
+        padding: ds.$space-4;
+      }
+      
+      @include ds.laptop-up {
+        padding: ds.$space-6;
+      }
     }
     
     .sponsor-card__logo {
-      min-height: 100px;
-      margin-bottom: ds.$space-4;
+      min-height: 70px;
+      margin-bottom: ds.$space-3;
       
       img {
-        max-height: 100px;
+        max-height: 70px;
+      }
+      
+      @include ds.tablet-up {
+        min-height: 85px;
+        margin-bottom: ds.$space-4;
+        
+        img {
+          max-height: 85px;
+        }
+      }
+      
+      @include ds.laptop-up {
+        min-height: 100px;
+        
+        img {
+          max-height: 100px;
+        }
       }
     }
     
     .sponsor-card__name {
-      font-size: ds.$text-base;
+      font-size: ds.$text-sm;
+      
+      @include ds.tablet-up {
+        font-size: ds.$text-base;
+      }
     }
   }
   

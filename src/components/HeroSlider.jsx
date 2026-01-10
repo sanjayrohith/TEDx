@@ -219,9 +219,10 @@ const HeroSlider = () => {
           <div className="single-welcome-slide bg-img bg-overlay">
             <div className="bg-container h-100 bg-img">
               <div className="row h-100 align-items-center">
-                <div className="col-12 d-flex justify-content-center align-items-center p-5">
+                {/* Mobile-first: full width on mobile, side-by-side on desktop */}
+                <div className="col-12 hero-content-wrapper">
                   <motion.div
-                    className="welcome-text text-left w-50"
+                    className="welcome-text hero-text-section"
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
@@ -268,7 +269,7 @@ const HeroSlider = () => {
                     </motion.div>
                   </motion.div>
 
-                  <div className="welcome-text w-50 hero-countdown-container">
+                  <div className="hero-countdown-section">
                     <HeroCountdown targetDate={siteConfig.eventDate} />
                   </div>
                 </div>

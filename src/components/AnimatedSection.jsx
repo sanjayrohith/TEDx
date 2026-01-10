@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
 const AnimatedSection = ({ 
@@ -7,6 +7,7 @@ const AnimatedSection = ({
   delay = 0,
   direction = 'up' // 'up', 'down', 'left', 'right'
 }) => {
+  const shouldReduceMotion = useReducedMotion();
   const [ref, inView] = useInView({
     threshold: 0.1,
     triggerOnce: true
@@ -19,7 +20,14 @@ const AnimatedSection = ({
     right: { y: 0, x: -50 }
   };
 
-  const variants = {
+  // Simplified animation for reduced motion preference
+  const variants = shouldReduceMotion ? {
+    hidden: { opacity: 0 },
+    visible: { 
+      opacity: 1,
+      transition: { duration: 0.2 }
+    }
+  } : {
     hidden: { 
       opacity: 0, 
       ...directionVariants[direction]

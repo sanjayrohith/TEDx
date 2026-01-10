@@ -141,11 +141,29 @@ $ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 // 7. BREAKPOINTS
 // =====================================================
 
-$breakpoint-sm: 576px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 992px;
-$breakpoint-xl: 1200px;
-$breakpoint-2xl: 1400px;
+$breakpoint-xs: 480px;   // Small phones
+$breakpoint-sm: 576px;   // Large phones
+$breakpoint-md: 768px;   // Tablets
+$breakpoint-lg: 992px;   // Laptops
+$breakpoint-xl: 1200px;  // Desktops
+$breakpoint-2xl: 1400px; // Large desktops
+
+// =====================================================
+// 7b. MOBILE-FIRST RESPONSIVE VALUES
+// =====================================================
+
+// Container padding (responsive)
+$container-padding-mobile: $space-4;  // 16px on mobile
+$container-padding-tablet: $space-6;  // 24px on tablet
+$container-padding-desktop: $space-8; // 32px on desktop
+
+// Section spacing (responsive)
+$section-padding-mobile: $space-12;   // 48px on mobile
+$section-padding-tablet: $space-16;   // 64px on tablet
+$section-padding-desktop: $space-20;  // 80px on desktop
+
+// Touch target minimum size
+$touch-target-min: 44px;
 
 // =====================================================
 // 8. Z-INDEX SCALE
@@ -164,9 +182,32 @@ $z-preloader: 9999;
 // 9. MIXINS
 // =====================================================
 
-// Responsive breakpoint mixin
+// Mobile-first responsive breakpoint mixin (min-width)
+@mixin mobile-up {
+  @media (min-width: #{$breakpoint-xs}) { @content; }
+}
+
+@mixin tablet-up {
+  @media (min-width: #{$breakpoint-md}) { @content; }
+}
+
+@mixin laptop-up {
+  @media (min-width: #{$breakpoint-lg}) { @content; }
+}
+
+@mixin desktop-up {
+  @media (min-width: #{$breakpoint-xl}) { @content; }
+}
+
+@mixin large-desktop-up {
+  @media (min-width: #{$breakpoint-2xl}) { @content; }
+}
+
+// Desktop-first responsive breakpoint mixin (max-width) - legacy support
 @mixin respond-to($breakpoint) {
-  @if $breakpoint == 'sm' {
+  @if $breakpoint == 'xs' {
+    @media (max-width: #{$breakpoint-xs - 1px}) { @content; }
+  } @else if $breakpoint == 'sm' {
     @media (max-width: #{$breakpoint-sm - 1px}) { @content; }
   } @else if $breakpoint == 'md' {
     @media (max-width: #{$breakpoint-md - 1px}) { @content; }
@@ -174,6 +215,74 @@ $z-preloader: 9999;
     @media (max-width: #{$breakpoint-lg - 1px}) { @content; }
   } @else if $breakpoint == 'xl' {
     @media (max-width: #{$breakpoint-xl - 1px}) { @content; }
+  }
+}
+
+// Fluid typography mixin - clamp(min, preferred, max)
+@mixin fluid-type($min-size, $max-size, $min-vw: 320px, $max-vw: 1200px) {
+  $slope: calc(($max-size - $min-size) / ($max-vw - $min-vw));
+  $y-intersection: calc($min-size - $slope * $min-vw);
+  font-size: clamp(#{$min-size}, #{$y-intersection} + #{$slope * 100}vw, #{$max-size});
+}
+
+// Touch-friendly target mixin
+@mixin touch-target($min-size: $touch-target-min) {
+  min-height: $min-size;
+  min-width: $min-size;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Hide on mobile, show on desktop
+@mixin hide-mobile {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    display: none !important;
+  }
+}
+
+// Show on mobile, hide on desktop
+@mixin show-mobile-only {
+  @media (min-width: #{$breakpoint-md}) {
+    display: none !important;
+  }
+}
+
+// Safe area padding for notched devices
+@mixin safe-area-padding {
+  padding-left: max(#{$container-padding-mobile}, env(safe-area-inset-left));
+  padding-right: max(#{$container-padding-mobile}, env(safe-area-inset-right));
+}
+
+// Responsive container padding
+@mixin container-padding {
+  padding-left: $container-padding-mobile;
+  padding-right: $container-padding-mobile;
+  
+  @include tablet-up {
+    padding-left: $container-padding-tablet;
+    padding-right: $container-padding-tablet;
+  }
+  
+  @include desktop-up {
+    padding-left: $container-padding-desktop;
+    padding-right: $container-padding-desktop;
+  }
+}
+
+// Responsive section padding
+@mixin section-padding {
+  padding-top: $section-padding-mobile;
+  padding-bottom: $section-padding-mobile;
+  
+  @include tablet-up {
+    padding-top: $section-padding-tablet;
+    padding-bottom: $section-padding-tablet;
+  }
+  
+  @include desktop-up {
+    padding-top: $section-padding-desktop;
+    padding-bottom: $section-padding-desktop;
   }
 }
 

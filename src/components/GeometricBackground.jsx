@@ -1,12 +1,29 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 
 /**
  * Animated geometric background with sharp lines and shapes
  * Theme: Red + Dark Red + Gold + Sharp Geometry
+ * Optimized for mobile with reduced animations
  */
 const GeometricBackground = ({ variant = 'hero', className = '' }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Disable animations on mobile or when user prefers reduced motion
+  const animationsDisabled = shouldReduceMotion || isMobile;
+
   // Sharp geometric lines animation
-  const lineVariants = {
+  const lineVariants = animationsDisabled ? {} : {
     initial: { pathLength: 0, opacity: 0 },
     animate: {
       pathLength: 1,
@@ -18,7 +35,7 @@ const GeometricBackground = ({ variant = 'hero', className = '' }) => {
     },
   };
 
-  const floatVariants = {
+  const floatVariants = animationsDisabled ? {} : {
     animate: {
       y: [0, -10, 0],
       transition: {
@@ -29,7 +46,7 @@ const GeometricBackground = ({ variant = 'hero', className = '' }) => {
     },
   };
 
-  const pulseVariants = {
+  const pulseVariants = animationsDisabled ? {} : {
     animate: {
       scale: [1, 1.05, 1],
       opacity: [0.3, 0.5, 0.3],
@@ -41,7 +58,7 @@ const GeometricBackground = ({ variant = 'hero', className = '' }) => {
     },
   };
 
-  const rotateVariants = {
+  const rotateVariants = animationsDisabled ? {} : {
     animate: {
       rotate: 360,
       transition: {
